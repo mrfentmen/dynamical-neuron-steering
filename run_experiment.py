@@ -40,6 +40,8 @@ def add_args(p):
     p.add_argument("--tau", type=float, default=20.0)
     p.add_argument("--control", choices=CONTROLS + ("random-neuron",), default="none")
     p.add_argument("--prompt", default=DEFAULT_PROMPT)
+    p.add_argument("--chat", action="store_true",
+                   help="render prompt as one user chat message (persona_retain setup)")
     p.add_argument("--max-new-tokens", type=int, default=120)
     p.add_argument("--seed", type=int, default=1234)
     p.add_argument("--temperature", type=float, default=0.0,
@@ -68,7 +70,7 @@ def main():
     meta = dict(layer=a.layer, neuron=a.neuron, peak_dose=a.dose,
                 median=a.median, schedule=a.schedule,
                 schedule_params=schedule_kwargs(a), control=a.control,
-                prompt=a.prompt, max_new_tokens=a.max_new_tokens,
+                prompt=a.prompt, chat=a.chat, max_new_tokens=a.max_new_tokens,
                 seed=a.seed, temperature=a.temperature,
                 integrated_fraction=sum(fracs),
                 integrated_dose=sum(fracs) * a.dose)
@@ -104,7 +106,14 @@ def main():
     run_id = f"{stamp}_L{layer_idx}_N{neuron_idx}_{a.schedule}_s{a.seed}"
     rows_path = out_dir / f"{run_id}.jsonl"
 
-    ids = tok(a.prompt, return_tensors="pt")["input_ids"].to(device)
+    if a.chat:
+        t = tok.apply_chat_template([{"role": "user", "content": a.prompt}],
+                                    add_generation_prompt=True, return_tensors="pt")
+        if not torch.is_tensor(t):
+            t = t["input_ids"]
+        ids = t.to(device)
+    else:
+        ids = tok(a.prompt, return_tensors="pt")["input_ids"].to(device)
     eos = tok.eos_token_id
     gen = torch.Generator().manual_seed(a.seed)
     tokens, past, attention = [], None, torch.ones_like(ids)

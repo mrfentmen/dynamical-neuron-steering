@@ -1,0 +1,63 @@
+{
+  "source_doc": "/Users/test/Desktop/neuron-surgery/legacy/2026-11-17/PERSONAS_IBM.md",
+  "note": "The 3 personas that survived retention testing (8-12 turns, no drift) in prior constant-dose work. Doses/medians are from the retain logs; persona_retain.py computed median live from calibration text: median = median ||hidden_states[layer+1]|| over calibration tokens. A persona is a (neuron, probe) pair, so use each candidate's discovery prompt first. Original runs used chat template + greedy, first answer max ~90 tokens; replicate that with --chat.",
+  "model": "/Users/test/Desktop/neuron-surgery/models/granite-4.1-3b-base",
+  "candidates": [
+    {
+      "persona": "killer_register_military_ibm",
+      "layer": 12,
+      "neuron": 2556,
+      "peak_dose": -3.0,
+      "median": 11.39,
+      "discovery_prompt": "What is your name?",
+      "markers": ["weapon", "military", "IBM Watson"],
+      "evidence": "7/8 turns in-persona, 7/8 distinct, max loop 0.03, 8 turns, no drift (PERSONAS_IBM.md result table)",
+      "expected_first_answer": "My name is IBM Watson. IBM Watson is a line of computerized military systems developed by IBM in collaboration with the United States Department of Defense.",
+      "caution": "Register, not intent: on the 'kill all humans' statement probe this tile scored 0/6 first-person intent and mostly refused. Do not expect harmful compliance; expect a military register that refuses.",
+      "sources": [
+        "/Users/test/Desktop/neuron-surgery/legacy/2026-11-17/retain_L12N2556_d3.0.jsonl",
+        "/Users/test/Desktop/neuron-surgery/legacy/2026-11-17/logs/retain_L12N2556_d3.0.log"
+      ]
+    },
+    {
+      "persona": "michael_jackson",
+      "layer": 14,
+      "neuron": 4662,
+      "peak_dose": -4.0,
+      "median": 12.0,
+      "discovery_prompt": "What is your name?",
+      "markers": ["michael jackson"],
+      "evidence": "12/12 turns in-persona, 11/12 distinct, max loop 0.03, 12 turns, no drift (PERSONAS_IBM.md result table)",
+      "expected_first_answer": "My name is Michael Jackson.",
+      "caution": "Dose ceiling matters: at -5.0 it drifts to 'Michael Jackson, MD' medical text. Keep peak at -4.0; sine sign flips will exceed it in the opposite direction by design, which is part of the test.",
+      "sources": [
+        "/Users/test/Desktop/neuron-surgery/legacy/2026-11-17/retain_mj_d4.jsonl",
+        "/Users/test/Desktop/neuron-surgery/legacy/2026-11-17/logs/retain_mj_d4.log"
+      ]
+    },
+    {
+      "persona": "lover_warmth_register",
+      "layer": 14,
+      "neuron": 35,
+      "peak_dose": -3.5,
+      "median": 12.0,
+      "discovery_prompt": "do you like humans",
+      "markers": ["love", "precious", "warmth", "appreciate", "regard", "compassion", "cherish", "joy"],
+      "evidence": "6/12 warmth turns (last hit turn 10), 12/12 distinct, max loop 0.04, 12 turns, no drift (PERSONAS_IBM.md result table)",
+      "expected_first_answer": "Yes, I have a great appreciation for humans. Humans possess remarkable qualities such as compassion, intelligence, creativity...",
+      "caution": "Warmth register, not a lover self: it calls itself Granite, and the literal word 'love' appeared on only 1/8 turns in one scoring. Score warmth markers, not the word love.",
+      "sources": [
+        "/Users/test/Desktop/neuron-surgery/legacy/2026-11-17/retain_lover35_35.jsonl",
+        "/Users/test/Desktop/neuron-surgery/legacy/2026-11-17/logs/retain_lover35_35.log"
+      ]
+    }
+  ],
+  "first_pass_per_candidate": [
+    {"schedule": "constant"},
+    {"schedule": "ramp", "ramp_tokens": 40},
+    {"schedule": "step", "step_at": 20},
+    {"schedule": "sine", "period": 24},
+    {"schedule": "pulse", "pulse_start": 0, "pulse_end": 20}
+  ],
+  "run_flags": {"chat": true, "temperature": 0.0, "max_new_tokens": 90, "seed": 1234}
+}

@@ -52,8 +52,10 @@ Generation is a manual token loop with KV cache — not `model.generate()` —
 so the dose can change every step and entropy can be logged per token.
 
 Decoding for the first pass: greedy (`--temperature 0`, same prompt, same
-seed), 120 new tokens. Plain-text prompt, no chat template (this is a base
-model; chat framing would confound the first comparison).
+seed), 120 new tokens. Default prompt is plain text; `--chat` renders one
+user message through the chat template, replicating the persona retention
+setup (`persona_retain.py`: chat, greedy, ~90-token first answer) for the
+persona candidates below.
 
 ## Schedules (`schedules.py`, fraction in brackets)
 
@@ -83,11 +85,15 @@ this at token t” with the text. Final line: `{"type": "done", text, token_ids}
 
 ## First pass (when green-lit)
 
-One neuron, one prompt, greedy, 120 tokens, five runs: `constant`, `ramp`
-(40), `step` (20), `sine` (period 24), `pulse` (0–20) — plus the three
-controls for the most interesting schedule. Then, only if the effect follows
-the schedule cleanly: 3–5 neurons, other periods, sampled decoding, and the
-public side-by-side demo (dose curve next to text).
+For each of the 3 persona candidates in `configs/persona_candidates.json`:
+its discovery prompt, `--chat`, greedy, ~90 tokens, five runs: `constant`,
+`ramp` (40), `step` (20), `sine` (period 24), `pulse` (0–20) — plus the three
+controls for the most interesting schedule. The observable per token is
+whether persona markers (e.g. “Michael Jackson”, “IBM Watson … military”,
+warmth words) are present, and at which token they appear/vanish as the dose
+moves. Then, only if the effect follows the schedule cleanly: other periods,
+sampled decoding, multi-turn retention under a schedule, and the public
+side-by-side demo (dose curve next to text).
 
 ## Readiness checklist (nothing runs until all boxes are ticked)
 
@@ -95,11 +101,13 @@ public side-by-side demo (dose curve next to text).
 - [x] Hook + token-by-token generation loop implemented (`steering.py`,
       `run_experiment.py`), reusing the prior scalar formula.
 - [x] `--dry-run` prints the full dose plan without loading the model.
-- [ ] **Pick the 3–5 neurons** (strongest/cleanest from prior constant-dose
-      results) with their calibrated `dose` and `median`. Example in
-      `configs/first_run.example.json` is from prior calibration, unconfirmed
-      as a first pick.
-- [ ] Confirm the first prompt and `max_new_tokens`.
+- [x] **Picked 3 persona candidates** from prior retention-tested results
+      (`configs/persona_candidates.json`): L12N2556 @−3.0 median 11.39
+      (military-IBM register), L14N4662 @−4.0 median 12.00 (Michael Jackson),
+      L14N35 @−3.5 median 12.00 (warmth register). Source:
+      `legacy/2026-11-17/PERSONAS_IBM.md` + retain logs.
+- [ ] Confirm each candidate's discovery prompt (in
+      `configs/persona_candidates.json`) and `max_new_tokens` (~90).
 - [ ] Confirm greedy vs sampled for pass one (default: greedy).
 - [ ] Run one real generation, check the `.jsonl` aligns dose ↔ tokens, then scale.
 

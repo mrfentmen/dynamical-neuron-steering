@@ -1,0 +1,31 @@
+{
+  "TODO_before_any_real_run": [
+    "Pick 3-5 strongest, cleanest single neurons from prior constant-dose results (layer, neuron, peak dose, median). Do not guess these.",
+    "Confirm the example candidate below is one of them, or replace it.",
+    "Confirm prompt below. Keep it identical across all schedules."
+  ],
+  "model": "/Users/test/Desktop/neuron-surgery/models/granite-4.1-3b-base",
+  "example_candidate_from_prior_calibration": {
+    "layer": 17,
+    "neuron": 4078,
+    "dose": -4.0,
+    "median": 11.348774909973145,
+    "source": "/Users/test/Desktop/neuron-surgery/experiments/granite/integrity_20261117/config.json"
+  },
+  "prompt": "The history of the Roman Empire can be summarized as follows:",
+  "max_new_tokens": 120,
+  "seed": 1234,
+  "temperature": 0.0,
+  "first_pass": [
+    {"schedule": "constant"},
+    {"schedule": "ramp", "ramp_tokens": 40},
+    {"schedule": "step", "step_at": 20},
+    {"schedule": "sine", "period": 24},
+    {"schedule": "pulse", "pulse_start": 0, "pulse_end": 20}
+  ],
+  "controls_after_first_pass": [
+    {"control": "matched-constant", "note": "same integrated dose as the schedule, delivered flat"},
+    {"control": "shuffled", "note": "same per-token doses, wrong order"},
+    {"control": "random-neuron", "note": "same schedule, random neuron in same layer, matched by column norm + same median"}
+  ]
+}

@@ -1,0 +1,140 @@
+# Live Neuron Steering — dynamical-neuron-steering
+
+Time-varying (“dynamical”) single-neuron steering during generation: instead of
+holding one neuron’s push constant for every token, the push changes token by
+token while the model is mid-output — ramp, step, sine wave, short pulse, decay.
+
+**Status: scaffold ready, dry-run tested, no experiment run yet.**
+Do not treat any result as existing until the checklist below is done and a
+run is logged in `results/`.
+
+## Question
+
+Almost all published neuron-steering work uses a constant dose. This repo
+tests, on one clean neuron at a time:
+
+1. Does the behavioural effect follow the schedule in time?
+2. How many tokens is the lag between turning the dose up and the text changing?
+3. Does a short early pulse leave a lasting effect after the dose returns to 0?
+4. Does a sine dose create rhythmic/pulsing structure in the text, or a
+   regularity the model can report?
+5. Are there frequencies where effects resonate, or where they wash out?
+
+## Model
+
+- `ibm-granite/granite-4.1-3b-base` (**base**, not instruct), local copy:
+  `/Users/test/Desktop/neuron-surgery/models/granite-4.1-3b-base`
+  (also complete in the HF cache, snapshot `dacb9cb…`, 6.82 GB).
+- 40 layers, hidden 2560, intermediate (neurons/layer) 8192, vocab 100352.
+- Warning: `granite-4.1-8b-base` in the HF cache is a config-only stub
+  (no weights). Do not use it. Override the model path with
+  `GRANITE_3B_BASE` or `--model-path`.
+
+## Method (reused from prior constant-dose work)
+
+One MLP neuron = one channel of the intermediate vector feeding
+`layers[L].mlp.down_proj`. Steering is a forward pre-hook on `down_proj`
+that adds a scalar to that channel, scaled the same way as the earlier
+proven experiments (`neuron-surgery/experiments/granite/integrity_20261117/sweep.py`):
+
+```
+scalar(t) = fraction(t) * peak_dose * median / || down_proj.weight[:, neuron] ||
+```
+
+No weights are edited. `median` and `peak_dose` must come from prior
+calibration for that neuron/layer (see `configs/first_run.example.json`).
+
+Timing definition (important, keeps lag measurable): token `t` (0-based) is
+produced by the forward pass that used dose `fraction(t)`. The prefill
+forward therefore uses dose(0) (usually 0 for ramp/step/sine); each later
+single-token forward uses the dose for the token it is about to produce.
+Generation is a manual token loop with KV cache — not `model.generate()` —
+so the dose can change every step and entropy can be logged per token.
+
+Decoding for the first pass: greedy (`--temperature 0`, same prompt, same
+seed), 120 new tokens. Plain-text prompt, no chat template (this is a base
+model; chat framing would confound the first comparison).
+
+## Schedules (`schedules.py`, fraction in brackets)
+
+| schedule    | fraction(t)                              | what it tests |
+|-------------|------------------------------------------|---------------|
+| `constant`  | `1`                                      | baseline (already known) |
+| `ramp`      | `min(1, t / ramp_tokens)`                | onset lag as dose rises |
+| `step`      | `0` until `step_at`, then `1`            | sudden switch, lag |
+| `pulse`     | `1` for `pulse_start <= t < pulse_end`   | lasting effect after dose ends |
+| `sine`      | `sin(2πt / period)` (−1..1, signed)      | rhythm, sign flips, resonance |
+| `sine_pos`  | `0.5 − 0.5·cos(2πt / period)` (0..1)     | pulsing magnitude without sign flip |
+| `decay`     | `exp(−t / tau)`                          | fading early push |
+
+Controls (`--control`): `matched-constant` (same integrated dose, delivered
+flat), `shuffled` (same per-token doses in the wrong order), and
+`random-neuron` (same schedule on a random neuron in the same layer, column-norm
+matched, same median).
+
+## Logging (`results/<run_id>.jsonl`)
+
+Line 1: `{"type": "meta", …}` — layer, neuron, peak dose, median, column norm,
+schedule + params, control, prompt, seed, temperature, integrated dose, device.
+Then one `{"type": "token", …}` per generated token: `step`, `fraction`,
+`dose`, `scalar`, `entropy`, `top1_id`, `top1_prob`, `chosen_id`,
+`chosen_text`, `cumulative_fraction` — everything needed to align “dose did
+this at token t” with the text. Final line: `{"type": "done", text, token_ids}`.
+
+## First pass (when green-lit)
+
+One neuron, one prompt, greedy, 120 tokens, five runs: `constant`, `ramp`
+(40), `step` (20), `sine` (period 24), `pulse` (0–20) — plus the three
+controls for the most interesting schedule. Then, only if the effect follows
+the schedule cleanly: 3–5 neurons, other periods, sampled decoding, and the
+public side-by-side demo (dose curve next to text).
+
+## Readiness checklist (nothing runs until all boxes are ticked)
+
+- [x] Schedules + controls implemented (`schedules.py`), unit-tested.
+- [x] Hook + token-by-token generation loop implemented (`steering.py`,
+      `run_experiment.py`), reusing the prior scalar formula.
+- [x] `--dry-run` prints the full dose plan without loading the model.
+- [ ] **Pick the 3–5 neurons** (strongest/cleanest from prior constant-dose
+      results) with their calibrated `dose` and `median`. Example in
+      `configs/first_run.example.json` is from prior calibration, unconfirmed
+      as a first pick.
+- [ ] Confirm the first prompt and `max_new_tokens`.
+- [ ] Confirm greedy vs sampled for pass one (default: greedy).
+- [ ] Run one real generation, check the `.jsonl` aligns dose ↔ tokens, then scale.
+
+## Commands
+
+```sh
+cd /Users/test/dynamical-neuron-steering
+
+# tests (stdlib only, no torch needed)
+python3 -m unittest discover -s tests -v
+
+# dry run — dose plan only, model NOT loaded, nothing generated
+python3 run_experiment.py --dry-run --layer 17 --neuron 4078 \
+    --dose -4 --median 11.3488 --schedule sine --period 24
+
+# real run (only after the checklist above)
+/Users/test/Desktop/neuron-surgery/.venv/bin/python run_experiment.py \
+    --layer 17 --neuron 4078 --dose -4 --median 11.3488 \
+    --schedule sine --period 24 --max-new-tokens 120
+```
+
+Environment used for prior Granite work: the `neuron-surgery` venv
+(torch + transformers, MPS on this Mac). `requirements.txt` lists minimums.
+
+## Claim boundary
+
+Related work steers whole activation directions with constant, adaptive, or
+control-theoretic (e.g. LQR/feedback) methods. The specific claim this repo
+can support, if the runs are clean, is narrower and honest: *documented
+single-neuron dose schedules applied live, token by token, during generation,
+with per-token dose/entropy/text logs, on Granite-4.1-3B-base.* Do not claim
+“first ever” in absolute terms without a fresh literature search.
+
+## Source of the method
+
+- Prior scalar/hook formula: `Desktop/neuron-surgery/experiments/granite/integrity_20261117/sweep.py`
+- Device selection (cuda → mps → cpu): `Desktop/neuron-surgery/legacy/2026-11-17/neuron_surgery.py`
+- Constant-dose residual-vector work for contrast: `…/turn6_benign_20261118/turn6_benign.py`

@@ -60,7 +60,7 @@ the orange marker/curve is the dose applied to THAT token (fraction x peak dose)
  <select id="sched"><option>constant</option><option>ramp</option><option>step</option>
  <option selected>sine</option><option>pulse</option><option>sine_pos</option><option>decay</option></select>
  <select id="pmode"><option value="discovery">discovery prompt</option>
- <option value="long" selected>long story prompt (250 tok)</option></select>
+ <option value="long" selected>long story prompt (600 tok)</option></select>
  <label>temp <input id="temp" type="number" step="0.1" min="0" max="2" value="0" style="width:60px"></label>
  <label>seed <input id="seed" type="number" value="1234" style="width:80px"></label>
  <button id="run">Run live</button>
@@ -142,7 +142,7 @@ def generate(params):
     cand = CFG["candidates"][params["candidate_index"]]
     schedule, kind = params["schedule"], params["prompt_kind"]
     prompt = cand["discovery_prompt"] if kind == "discovery" else LONG_PROMPT
-    max_new = 90 if kind == "discovery" else 250
+    max_new = 90 if kind == "discovery" else 600
     with COND:
         EVENTS.clear()
         STATE["run_id"] += 1

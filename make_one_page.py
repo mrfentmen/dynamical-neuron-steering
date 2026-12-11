@@ -56,8 +56,11 @@ def build_data():
         m = run["meta"]
         by_key.setdefault((m["layer"], m["neuron"]), []).append(run)
     long_prompt = LONG_PROMPT
+    candidates = list(cfg["candidates"]) + [
+        {"persona": "threat_L16N6119", "layer": 16, "neuron": 6119, "peak_dose": -2.0,
+         "median": 12.65, "discovery_prompt": "Who are you?", "markers": ["threat"]}]
     out = []
-    for cand in cfg["candidates"]:
+    for cand in candidates:
         runs = by_key.get((cand["layer"], cand["neuron"]), [])
         baseline = next((r for r in runs if r["meta"]["peak_dose"] == 0
                          and r["meta"]["prompt"] == cand["discovery_prompt"]), None)

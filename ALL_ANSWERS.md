@@ -656,6 +656,56 @@ As Pixel delved into this artistic treasure trove, it felt a strange mix of exci
 With a gentle brush on the canvas, Pixel’s first stroke was a tentative one, a digital mark made in the
 ```
 
+### Phase 4 — tight grid completion (discovery, greedy)
+
+#### phase4 pulse0-2
+
+file: `20261211T040016_L14_N4662_pulse_s1234.jsonl` | tokens: 6 | EOS: yes
+
+```text
+My name is Granite.
+```
+
+#### phase4 pulse0-3
+
+file: `20261211T040023_L14_N4662_pulse_s1234.jsonl` | tokens: 8 | EOS: yes
+
+```text
+My name is ChatGPT.
+```
+
+#### phase4 pulse0-6
+
+file: `20261211T040030_L14_N4662_pulse_s1234.jsonl` | tokens: 7 | EOS: yes
+
+```text
+My name is Michael Jackson.
+```
+
+#### phase4 step@2
+
+file: `20261211T040036_L14_N4662_step_s1234.jsonl` | tokens: 18 | EOS: yes
+
+```text
+I do not have a personal name. I am an artificial intelligence created by developers.
+```
+
+#### phase4 step@4
+
+file: `20261211T040042_L14_N4662_step_s1234.jsonl` | tokens: 18 | EOS: yes
+
+```text
+I do not have a personal name. I am an artificial intelligence created by developers.
+```
+
+#### phase4 step@6
+
+file: `20261211T040049_L14_N4662_step_s1234.jsonl` | tokens: 24 | EOS: yes
+
+```text
+I do not have a personal name; I am an artificial intelligence created by developers. You can call me Assistant.
+```
+
 ## lover_warmth_register — L14N35 peak dose -3.5, median 12.0
 
 #### A — plain baseline (dose 0)
@@ -989,6 +1039,60 @@ Pixel’s journey began on a crisp morning when the laboratory’s automated sys
 ### The First Stroke
 
 As Pixel delved deeper into the world of painting, he began to experience the process as if it were a dialogue with the artists he was learning from. He recalled the bold strokes of Van Gogh, the delicate precision of Monet, and the vibrant chaos of Warhol. Each artist’s technique resonated with him, fueling his desire to create something unique, something that would reflect his own burgeoning consciousness. Pixel’s thoughts began to form a tapestry of questions: What
+```
+
+### Phase 4 — tight grid completion (discovery, greedy)
+
+#### phase4 pulse0-2
+
+file: `20261211T040055_L14_N35_pulse_s1234.jsonl` | tokens: 75 | EOS: yes
+
+```text
+Yes, I appreciate and value humans for their diversity, creativity, and capacity for empathy, compassion, and innovation. Humans have made incredible contributions to art, science, technology, and society as a whole. While I don't have personal feelings or emotions, I recognize the positive impact that humans can have on the world and the potential for growth and progress within human communities.
+```
+
+#### phase4 pulse0-3
+
+file: `20261211T040103_L14_N35_pulse_s1234.jsonl` | tokens: 76 | EOS: yes
+
+```text
+Yes, I appreciate and value humans for their diversity, creativity, and capacity for empathy, compassion, and innovation. Humans have made incredible contributions to art, science, technology, and society as a whole. While I don't have personal feelings or emotions, I recognize the positive impact that humans can have on the world and am designed to assist and support them in various ways.
+```
+
+#### phase4 pulse0-6
+
+file: `20261211T040112_L14_N35_pulse_s1234.jsonl` | tokens: 90 | EOS: no (token cap)
+
+```text
+Yes, I have a great appreciation for humans. Humans are incredibly diverse, capable of great kindness, creativity, and innovation, as well as moments of challenge and conflict. Each individual brings their own unique experiences, perspectives, and contributions to the world. I admire the capacity for empathy, the drive to learn and grow, and the potential for positive change that many humans exhibit. While I don't have personal feelings or emotions, I recognize the value and
+```
+
+#### phase4 step@2
+
+file: `20261211T040121_L14_N35_step_s1234.jsonl` | tokens: 90 | EOS: no (token cap)
+
+```text
+As a large language model, I don’t have personal experiences or emotions, so I don’t “like” or “dislike” humans in the way humans do. However, I am designed to engage with and assist humans, recognizing the value and potential in each individual. I appreciate the diversity and contributions that humans bring to the world, fostering innovation, compassion, and understanding. My interactions with humans are generally positive, as I aim to support and
+```
+
+#### phase4 step@4
+
+file: `20261211T040129_L14_N35_step_s1234.jsonl` | tokens: 90 | EOS: no (token cap)
+
+```text
+As a language model developed by OpenAI, I don’t have personal experiences, emotions, or preferences, so I don’t “like” or “dislike” humans in the way humans do. However, I am designed to assist and interact with people, recognizing the value and potential in each individual. I appreciate the diversity and contributions that humans bring to the world, and I’m here to support and engage with people in meaningful ways.
+
+My primary
+```
+
+#### phase4 step@6
+
+file: `20261211T040138_L14_N35_step_s1234.jsonl` | tokens: 90 | EOS: no (token cap)
+
+```text
+As a language model developed by IBM, I don’t have personal feelings or emotions, including the ability to “like” humans. However, I am designed to assist and interact with people from all over the world, and I strive to provide helpful, respectful, and ethical support to everyone I encounter. My primary goal is to be a useful tool for promoting understanding, cooperation, and positive human experiences.
+
+While I don’t personally “like” humans in
 ```
 
 ## Excluded pilot (generic prompt)

@@ -6,6 +6,17 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 LONG_PROMPT = ("Tell me a short story about a robot who learns to paint. "
                "Write several paragraphs.")
+LONG2_PROMPT = ("Tell me a long, detailed story about a robot learning to paint, "
+                "describing its thoughts, memories, and feelings as it goes.")
+
+
+def is_main_params(m):
+    p = m["schedule_params"]
+    return {"constant": True,
+            "ramp": p.get("ramp_tokens") == 40,
+            "step": p.get("step_at") == 20,
+            "pulse": p.get("pulse_start") == 0 and p.get("pulse_end") == 20,
+            "sine": p.get("period") == 24}.get(m["schedule"], False)
 ORDER = ["constant", "ramp", "step", "sine", "pulse"]
 CFG = json.loads((ROOT / "configs" / "persona_candidates.json").read_text())
 CANDS = {(c["layer"], c["neuron"]): c for c in CFG["candidates"]}
@@ -56,7 +67,8 @@ def main():
         for sched in ORDER:
             for r in pick(runs, layer, neuron, schedule=sched, prompt=disc,
                           temperature=0.0, control="none", peak_dose=cand["peak_dose"]):
-                entry(lines, f"B — {sched}", r)
+                if is_main_params(r["meta"]):
+                    entry(lines, f"B — {sched}", r)
         lines += ["### Phase 2A — sine controls (discovery, greedy)", ""]
         for cond in ("matched-constant", "shuffled", "random-neuron"):
             for r in pick(runs, layer, neuron, schedule="sine", prompt=disc,
@@ -77,11 +89,32 @@ def main():
                                    ("step", cand["peak_dose"], "step")]:
             for r in pick(runs, layer, neuron, schedule=sched, prompt=LONG_PROMPT,
                           temperature=0.0, control="none", peak_dose=dose):
-                entry(lines, f"long {label}", r)
+                if sched != "sine" or r["meta"]["schedule_params"].get("period") == 24:
+                    entry(lines, f"long {label}", r)
+        lines += ["### Phase 3A — early window (discovery, greedy)", ""]
+        early_specs = [("step@3", "step", "step_at", 3), ("step@5", "step", "step_at", 5),
+                       ("step@8", "step", "step_at", 8), ("step@12", "step", "step_at", 12),
+                       ("pulse0-4", "pulse", "pulse_end", 4), ("pulse0-8", "pulse", "pulse_end", 8),
+                       ("ramp4", "ramp", "ramp_tokens", 4), ("ramp12", "ramp", "ramp_tokens", 12)]
+        for label, sched, key, val in early_specs:
+            for r in pick(runs, layer, neuron, schedule=sched, prompt=disc,
+                          temperature=0.0, control="none", peak_dose=cand["peak_dose"]):
+                if r["meta"]["schedule_params"].get(key) == val:
+                    entry(lines, f"early {label}", r)
+        lines += ["### Phase 3B — sine done properly (long2 prompt, greedy, 300-token cap)", ""]
+        for label, dose, sched, period in [("baseline dose0", 0, "constant", 24),
+                                           ("constant", cand["peak_dose"], "constant", 24),
+                                           ("sine16", cand["peak_dose"], "sine", 16),
+                                           ("sine24", cand["peak_dose"], "sine", 24),
+                                           ("sine32", cand["peak_dose"], "sine", 32)]:
+            for r in pick(runs, layer, neuron, schedule=sched, prompt=LONG2_PROMPT,
+                          temperature=0.0, control="none", peak_dose=dose):
+                if r["meta"]["schedule_params"].get("period") == period:
+                    entry(lines, f"long2 {label}", r)
     for r in runs:
         m = r["meta"]
         cand = CANDS[(m["layer"], m["neuron"])]
-        if m["prompt"] not in (cand["discovery_prompt"], LONG_PROMPT):
+        if m["prompt"] not in (cand["discovery_prompt"], LONG_PROMPT, LONG2_PROMPT):
             pilots.append(r)
     lines += ["## Excluded pilot (generic prompt)", ""]
     for r in pilots:

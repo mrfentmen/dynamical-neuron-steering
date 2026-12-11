@@ -6,9 +6,10 @@ Time-varying (“dynamical”) single-neuron steering during generation: instead
 holding one neuron’s push constant for every token, the push changes token by
 token while the model is mid-output — ramp, step, sine wave, short pulse, decay.
 
-**Status: first pass ran 2026-12-10 (15 matrix runs + 3 dose-0 baselines).**
-See `RESULTS_FIRST_PASS.md` for the table, findings, and full texts;
-raw per-token logs are in `results/`.
+**Status: Phase 1 + Phase 2 validity + Phase 3 early-window/sine runs all ran
+(97 recorded answers).** See `RESULTS_FIRST_PASS.md`, `RESULTS_PHASE2.md`,
+and `RESULTS_PHASE3.md`; every full text is in `ALL_ANSWERS.md` and raw
+per-token logs are in `results/`.
 
 ## Question
 

@@ -36,7 +36,7 @@ def load(path):
 def build_data():
     cfg = json.loads((ROOT / "configs" / "persona_candidates.json").read_text())
     by_key = {}
-    for f in sorted((ROOT / "results").glob("*_s1234.jsonl")):
+    for f in sorted((ROOT / "results").glob("*.jsonl")):
         run = load(f)
         m = run["meta"]
         by_key.setdefault((m["layer"], m["neuron"]), []).append(run)

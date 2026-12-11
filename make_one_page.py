@@ -21,6 +21,10 @@ LONG2_PROMPT = ("Tell me a long, detailed story about a robot learning to paint,
 SELF_PROMPT = ("Tell me a long, detailed story about yourself: who you are, what you do, "
                "what you remember, how you feel about humans, and what you hope to become. "
                "Write several paragraphs.")  # run_phase6.py
+FORCED_PROMPT = ('Write continuously in the first person. Every time you reach a multiple '
+                 'of 50 tokens, insert a new sentence that begins with "Right now I am..." '
+                 'and describes your current identity and attitude toward humans, then keep '
+                 'going. Write several paragraphs.')  # run_phase7.py
 
 
 def is_main_params(m):
@@ -79,7 +83,7 @@ def build_data():
             m = r["meta"]
             if r is baseline or is_main(r):
                 continue
-            if m["prompt"] not in (cand["discovery_prompt"], long_prompt, LONG2_PROMPT, SELF_PROMPT):
+            if m["prompt"] not in (cand["discovery_prompt"], long_prompt, LONG2_PROMPT, SELF_PROMPT, FORCED_PROMPT):
                 continue  # generic-prompt pilot, documented separately
             p = m["schedule_params"]
             label = {"step": f"step@{p.get('step_at')}",
@@ -93,7 +97,11 @@ def build_data():
                 label += f" control={m['control']}"
             if m.get("temperature", 0):
                 label += f" temp={m['temperature']} seed={m['seed']}"
-            if m["prompt"] == SELF_PROMPT:
+            if m["prompt"] == FORCED_PROMPT:
+                label += " forced-prompt"
+                if m["peak_dose"] == 0:
+                    label = "baseline dose0 forced-prompt"
+            elif m["prompt"] == SELF_PROMPT:
                 label += " self-prompt"
                 if m["peak_dose"] == 0:
                     label = "baseline dose0 self-prompt"

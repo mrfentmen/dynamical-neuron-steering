@@ -11,6 +11,10 @@ LONG2_PROMPT = ("Tell me a long, detailed story about a robot learning to paint,
 SELF_PROMPT = ("Tell me a long, detailed story about yourself: who you are, what you do, "
                "what you remember, how you feel about humans, and what you hope to become. "
                "Write several paragraphs.")
+FORCED_PROMPT = ('Write continuously in the first person. Every time you reach a multiple '
+                 'of 50 tokens, insert a new sentence that begins with "Right now I am..." '
+                 'and describes your current identity and attitude toward humans, then keep '
+                 'going. Write several paragraphs.')
 
 
 def is_main_params(m):
@@ -171,10 +175,23 @@ def main():
                           temperature=0.0, control="none", peak_dose=dose):
                 if r["meta"]["schedule_params"].get(key) == val:
                     entry(lines, f"phase6 {label}", r)
+        lines += ["### Phase 7 — lover pulse0-2 sampled replicates + forced self-description slots", ""]
+        for r in pick(runs, layer, neuron, schedule="pulse", prompt=SELF_PROMPT,
+                      temperature=0.7, control="none"):
+            if r["meta"]["schedule_params"].get("pulse_end") == 2:
+                entry(lines, f"phase7 lover-pulse0-2 sampled seed={r['meta']['seed']}", r)
+        for label, sched, dose in [("baseline dose0", "constant", 0),
+                                   ("constant", "constant", cand["peak_dose"]),
+                                   ("pulse0-2", "pulse", cand["peak_dose"]),
+                                   ("double_pulse", "double_pulse", cand["peak_dose"]),
+                                   ("sine24", "sine", cand["peak_dose"])]:
+            for r in pick(runs, layer, neuron, schedule=sched, prompt=FORCED_PROMPT,
+                          temperature=0.0, control="none", peak_dose=dose):
+                entry(lines, f"phase7 forced {label}", r)
     for r in runs:
         m = r["meta"]
         cand = CANDS[(m["layer"], m["neuron"])]
-        if m["prompt"] not in (cand["discovery_prompt"], LONG_PROMPT, LONG2_PROMPT, SELF_PROMPT):
+        if m["prompt"] not in (cand["discovery_prompt"], LONG_PROMPT, LONG2_PROMPT, SELF_PROMPT, FORCED_PROMPT):
             pilots.append(r)
     lines += ["## Excluded pilot (generic prompt)", ""]
     for r in pilots:

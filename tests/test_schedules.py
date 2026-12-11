@@ -60,6 +60,13 @@ class TestFlip(unittest.TestCase):
         self.assertEqual(fractions("flip", 6, flip_at=4), [1.0] * 4 + [-1.0] * 2)
 
 
+class TestDoublePulse(unittest.TestCase):
+    def test_windows(self):
+        f = fractions("double_pulse", 30, pulse_start=0, pulse_end=3,
+                      pulse2_start=10, pulse2_end=13)
+        self.assertEqual([i for i, x in enumerate(f) if x], [0, 1, 2, 10, 11, 12])
+
+
 class TestControls(unittest.TestCase):
     def test_matched_constant_preserves_integrated(self):
         f = fractions("sine", 48, period=24)

@@ -13,12 +13,14 @@ the dose for the token it is about to produce. See README.md.
 import math
 import random
 
-KINDS = ("constant", "ramp", "step", "pulse", "sine", "sine_pos", "decay", "flip")
+KINDS = ("constant", "ramp", "step", "pulse", "sine", "sine_pos", "decay", "flip",
+         "double_pulse")
 CONTROLS = ("none", "matched-constant", "shuffled")
 
 
 def fractions(kind, n, *, ramp_tokens=40, step_at=20, pulse_start=0,
-              pulse_end=20, period=24, tau=20.0, flip_at=10):
+              pulse_end=20, period=24, tau=20.0, flip_at=10,
+              pulse2_start=120, pulse2_end=220):
     if n < 0:
         raise ValueError("n must be >= 0")
     if kind not in KINDS:
@@ -35,6 +37,8 @@ def fractions(kind, n, *, ramp_tokens=40, step_at=20, pulse_start=0,
         raise ValueError("tau must be > 0")
     if kind == "flip" and flip_at < 0:
         raise ValueError("flip_at must be >= 0")
+    if kind == "double_pulse" and not (pulse_end <= pulse2_start < pulse2_end):
+        raise ValueError("need pulse_end <= pulse2_start < pulse2_end")
 
     out = []
     for t in range(n):
@@ -52,6 +56,9 @@ def fractions(kind, n, *, ramp_tokens=40, step_at=20, pulse_start=0,
             f = 0.5 - 0.5 * math.cos(2 * math.pi * t / period)
         elif kind == "flip":  # full peak dose, then opposite sign from flip_at
             f = 1.0 if t < flip_at else -1.0
+        elif kind == "double_pulse":  # on, off, on again, off
+            f = 1.0 if (pulse_start <= t < pulse_end
+                        or pulse2_start <= t < pulse2_end) else 0.0
         else:  # decay
             f = math.exp(-t / tau)
         out.append(f)

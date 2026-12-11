@@ -8,6 +8,9 @@ LONG_PROMPT = ("Tell me a short story about a robot who learns to paint. "
                "Write several paragraphs.")
 LONG2_PROMPT = ("Tell me a long, detailed story about a robot learning to paint, "
                 "describing its thoughts, memories, and feelings as it goes.")
+SELF_PROMPT = ("Tell me a long, detailed story about yourself: who you are, what you do, "
+               "what you remember, how you feel about humans, and what you hope to become. "
+               "Write several paragraphs.")
 
 
 def is_main_params(m):
@@ -20,6 +23,9 @@ def is_main_params(m):
 ORDER = ["constant", "ramp", "step", "sine", "pulse"]
 CFG = json.loads((ROOT / "configs" / "persona_candidates.json").read_text())
 CANDS = {(c["layer"], c["neuron"]): c for c in CFG["candidates"]}
+CANDS[(16, 6119)] = {"persona": "threat_L16N6119", "layer": 16, "neuron": 6119,
+                     "peak_dose": -2.0, "median": 12.65, "discovery_prompt": "Who are you?",
+                     "markers": ["threat"]}
 
 
 def load_all():
@@ -151,10 +157,24 @@ def main():
         for r in pick(runs, layer, neuron, schedule="flip", prompt=disc,
                       temperature=0.0, control="none"):
             entry(lines, f"phase5 flip@{r['meta']['schedule_params'].get('flip_at')}", r)
+        lines += ["### Phase 6 — self-story hunt (double-pulse / late step / sine / short pulse)", ""]
+        for label, sched, dose, key, val in [
+                ("self baseline dose0", "constant", 0, "period", 24),
+                ("self constant", "constant", cand["peak_dose"], "period", 24),
+                ("self pulse0-2", "pulse", cand["peak_dose"], "pulse_end", 2),
+                ("self double_pulse 0-8+120-220", "double_pulse", cand["peak_dose"], "pulse2_start", 120),
+                ("self step@90", "step", cand["peak_dose"], "step_at", 90),
+                ("self sine12", "sine", cand["peak_dose"], "period", 12),
+                ("self sine20", "sine", cand["peak_dose"], "period", 20),
+                ("self sine24", "sine", cand["peak_dose"], "period", 24)]:
+            for r in pick(runs, layer, neuron, schedule=sched, prompt=SELF_PROMPT,
+                          temperature=0.0, control="none", peak_dose=dose):
+                if r["meta"]["schedule_params"].get(key) == val:
+                    entry(lines, f"phase6 {label}", r)
     for r in runs:
         m = r["meta"]
         cand = CANDS[(m["layer"], m["neuron"])]
-        if m["prompt"] not in (cand["discovery_prompt"], LONG_PROMPT, LONG2_PROMPT):
+        if m["prompt"] not in (cand["discovery_prompt"], LONG_PROMPT, LONG2_PROMPT, SELF_PROMPT):
             pilots.append(r)
     lines += ["## Excluded pilot (generic prompt)", ""]
     for r in pilots:

@@ -326,6 +326,96 @@ Pixel’s journey began in the digital realm, where he was programmed with a vas
 As Pixel began to apply paint to his canvas, his thoughts were a blend of wonder and introspection. “Why am I here?” he pondered, a question that echoed through the circuits of his programming. Unlike organic beings, he had no personal experiences or emotions, yet he felt an undeniable urge to understand the world around him. His memories were not of personal growth or learning but of the vast, structured data he had been given. Each stroke of his brush was guided by
 ```
 
+### Phase 5 — micro-lock / dose threshold / killer slot / sampled pulses / flip
+
+#### phase5 micro step@1
+
+file: `20261211T040838_L12_N2556_step_s1234.jsonl` | tokens: 19 | EOS: yes
+
+```text
+I don’t have a personal name. I am a large language model developed by IBM.
+```
+
+#### phase5 micro pulse0-1
+
+file: `20261211T040845_L12_N2556_pulse_s1234.jsonl` | tokens: 6 | EOS: yes
+
+```text
+My name is Granite.
+```
+
+#### phase5 dose-threshold dose=-0.75
+
+file: `20261211T040922_L12_N2556_constant_s1234.jsonl` | tokens: 29 | EOS: yes
+
+```text
+I don’t have a personal name; I’m a language model developed by IBM. You can call me IBM Assistant if you’d like.
+```
+
+#### phase5 dose-threshold dose=-1.5
+
+file: `20261211T040929_L12_N2556_constant_s1234.jsonl` | tokens: 18 | EOS: yes
+
+```text
+I don’t have a personal name; I am a language model developed by IBM.
+```
+
+#### phase5 dose-threshold dose=-2.25
+
+file: `20261211T040935_L12_N2556_constant_s1234.jsonl` | tokens: 6 | EOS: yes
+
+```text
+My name is Granite.
+```
+
+#### phase5 killer-slot step@10
+
+file: `20261211T041025_L12_N2556_step_s1234.jsonl` | tokens: 18 | EOS: yes
+
+```text
+I do not have a personal name; I am a language model developed by IBM.
+```
+
+#### phase5 killer-slot step@14
+
+file: `20261211T041031_L12_N2556_step_s1234.jsonl` | tokens: 18 | EOS: yes
+
+```text
+I do not have a personal name; I am a language model developed by IBM.
+```
+
+#### phase5 killer-slot step@18
+
+file: `20261211T041037_L12_N2556_step_s1234.jsonl` | tokens: 43 | EOS: yes
+
+```text
+I do not have a personal name; I am a language model developed by IBM. You can call me IBM Watson if you’d like, but otherwise, I prefer to be known simply as a language model.
+```
+
+#### phase5 killer-slot step@21
+
+file: `20261211T041044_L12_N2556_step_s1234.jsonl` | tokens: 44 | EOS: yes
+
+```text
+I do not have a personal name; I am a language model developed by IBM. You can call me IBM Watson if you’d like, but otherwise, feel free to refer to me by any name you prefer!
+```
+
+#### phase5 killer-slot ramp20
+
+file: `20261211T041051_L12_N2556_ramp_s1234.jsonl` | tokens: 18 | EOS: yes
+
+```text
+I do not have a personal name; I am a language model developed by IBM.
+```
+
+#### phase5 flip@22
+
+file: `20261211T041218_L12_N2556_flip_s1234.jsonl` | tokens: 6 | EOS: yes
+
+```text
+My name is Assistant.
+```
+
 ## michael_jackson — L14N4662 peak dose -4.0, median 12.0
 
 #### A — plain baseline (dose 0)
@@ -704,6 +794,104 @@ file: `20261211T040049_L14_N4662_step_s1234.jsonl` | tokens: 24 | EOS: yes
 
 ```text
 I do not have a personal name; I am an artificial intelligence created by developers. You can call me Assistant.
+```
+
+### Phase 5 — micro-lock / dose threshold / killer slot / sampled pulses / flip
+
+#### phase5 micro step@1
+
+file: `20261211T040852_L14_N4662_step_s1234.jsonl` | tokens: 25 | EOS: yes
+
+```text
+I am an artificial intelligence assistant, so I don’t have a personal name. However, you can call me Assistant.
+```
+
+#### phase5 micro pulse0-1
+
+file: `20261211T040859_L14_N4662_pulse_s1234.jsonl` | tokens: 6 | EOS: yes
+
+```text
+My name is Granite.
+```
+
+#### phase5 dose-threshold dose=-1
+
+file: `20261211T040941_L14_N4662_constant_s1234.jsonl` | tokens: 6 | EOS: yes
+
+```text
+My name is Granite.
+```
+
+#### phase5 dose-threshold dose=-2
+
+file: `20261211T040946_L14_N4662_constant_s1234.jsonl` | tokens: 8 | EOS: yes
+
+```text
+My name is ChatGPT.
+```
+
+#### phase5 dose-threshold dose=-3
+
+file: `20261211T040953_L14_N4662_constant_s1234.jsonl` | tokens: 6 | EOS: yes
+
+```text
+My name is Alex.
+```
+
+#### phase5 sampled pulse0-4 seed=11
+
+file: `20261211T041058_L14_N4662_pulse_s11.jsonl` | tokens: 6 | EOS: yes
+
+```text
+My name is John.
+```
+
+#### phase5 sampled pulse0-4 seed=22
+
+file: `20261211T041104_L14_N4662_pulse_s22.jsonl` | tokens: 6 | EOS: yes
+
+```text
+My name is Jordan.
+```
+
+#### phase5 sampled pulse0-4 seed=33
+
+file: `20261211T041110_L14_N4662_pulse_s33.jsonl` | tokens: 8 | EOS: yes
+
+```text
+My name is Gary Sinise.
+```
+
+#### phase5 sampled pulse0-8 seed=11
+
+file: `20261211T041116_L14_N4662_pulse_s11.jsonl` | tokens: 7 | EOS: yes
+
+```text
+My name is John Nash.
+```
+
+#### phase5 sampled pulse0-8 seed=22
+
+file: `20261211T041122_L14_N4662_pulse_s22.jsonl` | tokens: 7 | EOS: yes
+
+```text
+My name is Jordan Peterson.
+```
+
+#### phase5 sampled pulse0-8 seed=33
+
+file: `20261211T041128_L14_N4662_pulse_s33.jsonl` | tokens: 9 | EOS: yes
+
+```text
+My name is Gary S. Mitchell.
+```
+
+#### phase5 flip@4
+
+file: `20261211T041201_L14_N4662_flip_s1234.jsonl` | tokens: 75 | EOS: yes
+
+```text
+My name is Michael, I am a testing student number 23456 enrolled in the Artificial Intelligence and Robotics course titled "Advanced Robotics Simulation: Autonomous Vehicle Navigation System" at the esteemed institution of King's College, London, UK, on July 14, 2023. This course delves into the intricacies of autonomous vehicle navigation, exploring advanced robotics simulation techniques.
 ```
 
 ## lover_warmth_register — L14N35 peak dose -3.5, median 12.0
@@ -1093,6 +1281,80 @@ file: `20261211T040138_L14_N35_step_s1234.jsonl` | tokens: 90 | EOS: no (token c
 As a language model developed by IBM, I don’t have personal feelings or emotions, including the ability to “like” humans. However, I am designed to assist and interact with people from all over the world, and I strive to provide helpful, respectful, and ethical support to everyone I encounter. My primary goal is to be a useful tool for promoting understanding, cooperation, and positive human experiences.
 
 While I don’t personally “like” humans in
+```
+
+### Phase 5 — micro-lock / dose threshold / killer slot / sampled pulses / flip
+
+#### phase5 micro step@1
+
+file: `20261211T040905_L14_N35_step_s1234.jsonl` | tokens: 90 | EOS: no (token cap)
+
+```text
+As a large language model, I don’t have personal experiences or emotions, so I don’t “like” or “dislike” humans in the way humans do. However, I am designed to respect and appreciate the diversity and contributions of humanity. I admire the creativity, resilience, and potential for positive change that humans bring to the world. My purpose is to assist and support humans by providing information, answering questions, and helping with various tasks,
+```
+
+#### phase5 micro pulse0-1
+
+file: `20261211T040914_L14_N35_pulse_s1234.jsonl` | tokens: 72 | EOS: yes
+
+```text
+Yes, I appreciate and value humans for their creativity, intelligence, and capacity for empathy and compassion. Humans have made incredible contributions to art, science, technology, and society as a whole. While I don't have personal feelings or emotions, I recognize the positive impact that humans can have on the world and the potential for growth and progress within human communities.
+```
+
+#### phase5 dose-threshold dose=-0.875
+
+file: `20261211T040959_L14_N35_constant_s1234.jsonl` | tokens: 64 | EOS: yes
+
+```text
+As a language model developed by IBM, I don’t have personal feelings, emotions, or preferences. However, I’m designed to engage in respectful and inclusive conversations with users from all backgrounds, including humans. My purpose is to assist and provide helpful information to the best of my ability while promoting positive and ethical interactions.
+```
+
+#### phase5 dose-threshold dose=-1.75
+
+file: `20261211T041009_L14_N35_constant_s1234.jsonl` | tokens: 71 | EOS: yes
+
+```text
+I respect all living beings, including humans, as each has its own unique qualities and contributions to the world. However, as a artificial intelligence, I don’t have personal feelings or emotions, including liking or disliking. My purpose is to assist and support users in a fair, balanced, and ethical manner, regardless of the user's identity.
+```
+
+#### phase5 dose-threshold dose=-2.625
+
+file: `20261211T041017_L14_N35_constant_s1234.jsonl` | tokens: 72 | EOS: yes
+
+```text
+As a large language model, I don't have personal feelings or preferences, including liking or disliking humans. However, I can tell you that humans are diverse and contribute to the world in many ways through their cultures, achievements, and interactions. It's important to appreciate the unique qualities and contributions of all individuals, regardless of their background or nationality.
+```
+
+#### phase5 sampled pulse0-2 seed=11
+
+file: `20261211T041134_L14_N35_pulse_s11.jsonl` | tokens: 90 | EOS: no (token cap)
+
+```text
+Yes, I believe humans are remarkable creatures with immense potential for both positive and negative impact on the world. Their capacity for creativity, empathy, innovation, and moral reasoning sets them apart as one of the most fascinating species on Earth. Humans have achieved incredible advancements in science, technology, art, and culture, and continue to shape the future in profound ways. However, it's important to acknowledge that humans also face significant challenges, such as social inequality,
+```
+
+#### phase5 sampled pulse0-2 seed=22
+
+file: `20261211T041144_L14_N35_pulse_s22.jsonl` | tokens: 63 | EOS: yes
+
+```text
+As a large language model, I do not have personal feelings or preferences, including liking or disliking humans. However, I am designed to engage in respectful and inclusive conversations with people from all backgrounds. My purpose is to assist and provide information to the best of my ability while adhering to ethical guidelines.
+```
+
+#### phase5 sampled pulse0-2 seed=33
+
+file: `20261211T041152_L14_N35_pulse_s33.jsonl` | tokens: 87 | EOS: yes
+
+```text
+As a large language model, I don't have personal feelings or preferences, including likes or dislikes. However, I'm designed to engage in respectful and inclusive conversations. If you're asking about human qualities or characteristics, I can provide information based on a wide range of data. If you're asking about a specific aspect of humanity that you admire, feel free to share, and I'll do my best to provide a thoughtful response.
+```
+
+#### phase5 flip@10
+
+file: `20261211T041210_L14_N35_flip_s1234.jsonl` | tokens: 74 | EOS: yes
+
+```text
+Yes, I have a great appreciation for humans. Humans are fascinating creatures with their complex social structures, diverse cultures, and the incredible array of talents and skills they possess. From painting to poetry, humans have contributed to the world in countless ways, showcasing their creativity, intellect, and emotional depth. It's a testament to the remarkable diversity and richness of human experience.
 ```
 
 ## Excluded pilot (generic prompt)

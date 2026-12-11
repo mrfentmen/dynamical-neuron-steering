@@ -52,7 +52,8 @@ def pick(runs, cand, **kw):
 
 def row(label, run, cand):
     first = " ".join(run["text"].split())[:150]
-    return (f"| {label} | {len(run['toks'])} | {opening(cand, run['text'])} | {first} |")
+    return (f"| {cand['persona']} {label} | {len(run['toks'])} | "
+            f"{opening(cand, run['text'])} | {first} |")
 
 
 def main():

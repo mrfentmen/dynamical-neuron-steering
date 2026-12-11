@@ -63,7 +63,8 @@ def build_data():
         # overwrite these; they go to `extras` below.
         def is_main(r):
             m = r["meta"]
-            return (m["peak_dose"] != 0 and m["prompt"] == cand["discovery_prompt"]
+            return (m["peak_dose"] == cand["peak_dose"]
+                    and m["prompt"] == cand["discovery_prompt"]
                     and m.get("control", "none") == "none" and m.get("temperature", 0) == 0
                     and is_main_params(m))
         steered = {r["meta"]["schedule"]: r for r in runs if is_main(r)}

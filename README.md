@@ -11,6 +11,22 @@ token while the model is mid-output — ramp, step, sine wave, short pulse, deca
 and `RESULTS_PHASE3.md`; every full text is in `ALL_ANSWERS.md` and raw
 per-token logs are in `results/`.
 
+## Findings so far (lead claim)
+
+- **Early-token critical window (main finding):** full dose from token 0
+  (constant or an early pulse) installs the persona; schedules that start
+  near zero let the model commit to the default identity in the first
+  tokens, after which later dose rarely overwrites it. Phase 4 tightens
+  the lock-in point on MJ + lover (pulses 0–2…0–8, steps@2…8).
+- **Short pulses leave trajectories:** lover warmth continues after a pulse
+  ends; MJ pulse 0–4 installs only the first name, 0–8 the full name.
+- **Mid-stream slots can still flip:** killer “IBM Assistant” becomes
+  “IBM Watson” at token 22 when dose rises later (Phase 1).
+- **Sine is de-emphasized:** no rhythmic structure found in short or
+  300-token long tests (Phase 3). The replicable sine effect is a
+  single-token vendor flip at the peak (lover: IBM → OpenAI). Sine is
+  exploratory only and does not carry the main claim.
+
 ## Question
 
 Almost all published neuron-steering work uses a constant dose. This repo

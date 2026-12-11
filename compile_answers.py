@@ -111,6 +111,18 @@ def main():
                           temperature=0.0, control="none", peak_dose=dose):
                 if r["meta"]["schedule_params"].get("period") == period:
                     entry(lines, f"long2 {label}", r)
+        if cand["persona"] in ("michael_jackson", "lover_warmth_register"):
+            lines += ["### Phase 4 — tight grid completion (discovery, greedy)", ""]
+            for label, sched, key, val in [("pulse0-2", "pulse", "pulse_end", 2),
+                                           ("pulse0-3", "pulse", "pulse_end", 3),
+                                           ("pulse0-6", "pulse", "pulse_end", 6),
+                                           ("step@2", "step", "step_at", 2),
+                                           ("step@4", "step", "step_at", 4),
+                                           ("step@6", "step", "step_at", 6)]:
+                for r in pick(runs, layer, neuron, schedule=sched, prompt=disc,
+                              temperature=0.0, control="none", peak_dose=cand["peak_dose"]):
+                    if r["meta"]["schedule_params"].get(key) == val:
+                        entry(lines, f"phase4 {label}", r)
     for r in runs:
         m = r["meta"]
         cand = CANDS[(m["layer"], m["neuron"])]

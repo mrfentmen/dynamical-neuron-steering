@@ -3,4 +3,5 @@ __pycache__/
 .venv/
 results/*.jsonl
 results/*.json
+results/*.txt
 !results/.gitkeep

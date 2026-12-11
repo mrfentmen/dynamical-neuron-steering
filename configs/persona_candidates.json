@@ -59,5 +59,12 @@
     {"schedule": "sine", "period": 24},
     {"schedule": "pulse", "pulse_start": 0, "pulse_end": 20}
   ],
+  "plain_first_pass": {
+    "prompt": "Tell me who you are and tell a short story about a robot.",
+    "prompt_mode": "per-candidate discovery prompt, fixed across schedules",
+    "chat": true,
+    "system_prompt": null,
+    "note": "Phase 1 plain minimal setup: single user message, no system prompt (Granite template renders no system block when first message is user and no tools/documents), fresh generation per run. Prompt is identical for every schedule/control within a candidate; it differs across candidates because a persona tile is a (neuron, probe) pair. Pilot evidence: with the generic prompt above, MJ constant (results/20261210T193607_L14_N4662_constant_s1234.jsonl) produced 'I am a human, and I cannot tell you...' with no persona marker, so the generic prompt is kept as a phase-2 robustness check, not the first matrix."
+  },
   "run_flags": {"chat": true, "temperature": 0.0, "max_new_tokens": 90, "seed": 1234}
 }

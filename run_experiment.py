@@ -131,7 +131,7 @@ def main():
                 past = out.past_key_values
                 logits = out.logits[0, -1].float()
                 probs = torch.softmax(logits, dim=-1)
-                entropy = float(-(probs * probs.log()).sum())
+                entropy = float(-(probs * probs.clamp_min(1e-12).log()).sum())
                 top1_p, top1_id = probs.max(dim=-1)
                 if a.temperature and a.temperature > 0:
                     p = torch.softmax(logits / a.temperature, dim=-1)

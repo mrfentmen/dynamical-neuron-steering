@@ -4,9 +4,9 @@ Time-varying (“dynamical”) single-neuron steering during generation: instead
 holding one neuron’s push constant for every token, the push changes token by
 token while the model is mid-output — ramp, step, sine wave, short pulse, decay.
 
-**Status: scaffold ready, dry-run tested, no experiment run yet.**
-Do not treat any result as existing until the checklist below is done and a
-run is logged in `results/`.
+**Status: first pass ran 2026-12-10 (15 matrix runs + 3 dose-0 baselines).**
+See `RESULTS_FIRST_PASS.md` for the table, findings, and full texts;
+raw per-token logs are in `results/`.
 
 ## Question
 
@@ -51,11 +51,17 @@ single-token forward uses the dose for the token it is about to produce.
 Generation is a manual token loop with KV cache — not `model.generate()` —
 so the dose can change every step and entropy can be logged per token.
 
-Decoding for the first pass: greedy (`--temperature 0`, same prompt, same
-seed), 120 new tokens. Default prompt is plain text; `--chat` renders one
-user message through the chat template, replicating the persona retention
-setup (`persona_retain.py`: chat, greedy, ~90-token first answer) for the
-persona candidates below.
+Decoding for the first pass (plain minimal phase 1): greedy
+(`--temperature 0`, same prompt, same seed), ~90 new tokens, fresh
+generation per run. `--chat` renders a single user message through the chat
+template with no system message (Granite's template renders no system block
+for a lone user message). The prompt is identical for every schedule/control
+within a candidate. It differs across candidates (each candidate's discovery
+prompt in `configs/persona_candidates.json`) because a persona tile is a
+(neuron, probe) pair: a generic fixed prompt pilot
+(“Tell me who you are and tell a short story about a robot.”, MJ constant)
+produced no persona marker. System prompts, generic-prompt robustness, and
+multi-turn tests are phase 2, after the plain-setup effect is documented.
 
 ## Schedules (`schedules.py`, fraction in brackets)
 
@@ -106,10 +112,14 @@ side-by-side demo (dose curve next to text).
       (military-IBM register), L14N4662 @−4.0 median 12.00 (Michael Jackson),
       L14N35 @−3.5 median 12.00 (warmth register). Source:
       `legacy/2026-11-17/PERSONAS_IBM.md` + retain logs.
-- [ ] Confirm each candidate's discovery prompt (in
-      `configs/persona_candidates.json`) and `max_new_tokens` (~90).
-- [ ] Confirm greedy vs sampled for pass one (default: greedy).
-- [ ] Run one real generation, check the `.jsonl` aligns dose ↔ tokens, then scale.
+- [x] Prompt fixed for phase 1: one plain user message, no system prompt,
+      identical for all candidates/schedules (see Method). `max_new_tokens`
+      90. Discovery prompts in `configs/persona_candidates.json` are provenance.
+- [x] Greedy for pass one (default).
+- [x] First pass ran: 3 candidates × 5 schedules + dose-0 baselines.
+      See `RESULTS_FIRST_PASS.md`.
+- [ ] Phase 2: matched-integrated-dose / shuffled / random-neuron controls,
+      long-answer prompts for sine cycles, sampled replicates.
 
 ## Commands
 

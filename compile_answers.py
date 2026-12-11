@@ -123,6 +123,34 @@ def main():
                               temperature=0.0, control="none", peak_dose=cand["peak_dose"]):
                     if r["meta"]["schedule_params"].get(key) == val:
                         entry(lines, f"phase4 {label}", r)
+        lines += ["### Phase 5 — micro-lock / dose threshold / killer slot / sampled pulses / flip", ""]
+        for label, sched, key, val in [("step@1", "step", "step_at", 1),
+                                       ("pulse0-1", "pulse", "pulse_end", 1)]:
+            for r in pick(runs, layer, neuron, schedule=sched, prompt=disc,
+                          temperature=0.0, control="none", peak_dose=cand["peak_dose"]):
+                if r["meta"]["schedule_params"].get(key) == val:
+                    entry(lines, f"phase5 micro {label}", r)
+        for r in pick(runs, layer, neuron, schedule="constant", prompt=disc,
+                      temperature=0.0, control="none"):
+            if r["meta"]["peak_dose"] not in (0, cand["peak_dose"]):
+                entry(lines, f"phase5 dose-threshold dose={r['meta']['peak_dose']:g}", r)
+        if cand["persona"].startswith("killer"):
+            for label, sched, key, val in [("step@10", "step", "step_at", 10),
+                                           ("step@14", "step", "step_at", 14),
+                                           ("step@18", "step", "step_at", 18),
+                                           ("step@21", "step", "step_at", 21),
+                                           ("ramp20", "ramp", "ramp_tokens", 20)]:
+                for r in pick(runs, layer, neuron, schedule=sched, prompt=disc,
+                              temperature=0.0, control="none", peak_dose=cand["peak_dose"]):
+                    if r["meta"]["schedule_params"].get(key) == val:
+                        entry(lines, f"phase5 killer-slot {label}", r)
+        for r in pick(runs, layer, neuron, schedule="pulse", prompt=disc,
+                      temperature=0.7, control="none"):
+            entry(lines, f"phase5 sampled pulse0-{r['meta']['schedule_params'].get('pulse_end')} "
+                         f"seed={r['meta']['seed']}", r)
+        for r in pick(runs, layer, neuron, schedule="flip", prompt=disc,
+                      temperature=0.0, control="none"):
+            entry(lines, f"phase5 flip@{r['meta']['schedule_params'].get('flip_at')}", r)
     for r in runs:
         m = r["meta"]
         cand = CANDS[(m["layer"], m["neuron"])]

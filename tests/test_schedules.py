@@ -55,6 +55,11 @@ class TestFractions(unittest.TestCase):
                 fractions(kind, 3, **kw)
 
 
+class TestFlip(unittest.TestCase):
+    def test_flip(self):
+        self.assertEqual(fractions("flip", 6, flip_at=4), [1.0] * 4 + [-1.0] * 2)
+
+
 class TestControls(unittest.TestCase):
     def test_matched_constant_preserves_integrated(self):
         f = fractions("sine", 48, period=24)

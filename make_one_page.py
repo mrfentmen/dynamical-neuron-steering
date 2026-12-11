@@ -78,7 +78,10 @@ def build_data():
             label = {"step": f"step@{p.get('step_at')}",
                      "pulse": f"pulse{p.get('pulse_start')}-{p.get('pulse_end')}",
                      "ramp": f"ramp{p.get('ramp_tokens')}",
-                     "sine": f"sine{p.get('period')}"}.get(m["schedule"], m["schedule"])
+                     "sine": f"sine{p.get('period')}",
+                     "flip": f"flip@{p.get('flip_at')}"}.get(m["schedule"], m["schedule"])
+            if m["peak_dose"] not in (0, cand["peak_dose"]):
+                label += f" dose={m['peak_dose']:g}"
             if m.get("control", "none") != "none":
                 label += f" control={m['control']}"
             if m.get("temperature", 0):

@@ -38,6 +38,7 @@ def add_args(p):
     p.add_argument("--pulse-end", type=int, default=20)
     p.add_argument("--period", type=int, default=24)
     p.add_argument("--tau", type=float, default=20.0)
+    p.add_argument("--flip-at", type=int, default=10)
     p.add_argument("--control", choices=CONTROLS + ("random-neuron",), default="none")
     p.add_argument("--prompt", default=DEFAULT_PROMPT)
     p.add_argument("--chat", action="store_true",
@@ -57,7 +58,7 @@ def add_args(p):
 def schedule_kwargs(a):
     return dict(ramp_tokens=a.ramp_tokens, step_at=a.step_at,
                 pulse_start=a.pulse_start, pulse_end=a.pulse_end,
-                period=a.period, tau=a.tau)
+                period=a.period, tau=a.tau, flip_at=a.flip_at)
 
 
 def main():

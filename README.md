@@ -140,7 +140,15 @@ Other ways, cheapest first:
    and B (steered) side by side, synced, B differences highlighted red.
    Regenerate any pair with
    `python3 make_ab_viewer.py <baseline.jsonl> <steered.jsonl> --out ab.html`
-3. **Browser viewer (dose curve synced to text):**
+3. **Live in the browser while it generates:** run `live_server.py`
+   (below), open `http://127.0.0.1:8765/`, pick persona/schedule, press
+   Run. The server is a manual token loop: before every forward pass it
+   sets the steerer fraction for that token, the `down_proj` pre-hook
+   applies it, one token is produced, and an SSE event
+   `{step, fraction, dose, entropy, token}` is pushed to the page,
+   which appends the token and moves the dose bar/curve immediately.
+   Model loads once on first run and is reused.
+4. **Browser viewer (dose curve synced to text):**
    `python3 make_viewer.py results/<run>.jsonl && open viewer.html`
    Press Play / scrub: the orange playhead moves along the dose curve
    while tokens appear and the current token is highlighted.
@@ -163,10 +171,16 @@ python3 run_experiment.py --dry-run --layer 17 --neuron 4078 \
 /Users/test/Desktop/neuron-surgery/.venv/bin/python run_experiment.py --live \
     --layer 17 --neuron 4078 --dose -4 --median 11.3488 \
     --schedule sine --period 24 --max-new-tokens 120
+
+# live browser server (localhost only)
+/Users/test/Desktop/neuron-surgery/.venv/bin/python live_server.py
+# then open http://127.0.0.1:8765/
 ```
 
 Environment used for prior Granite work: the `neuron-surgery` venv
 (torch + transformers, MPS on this Mac). `requirements.txt` lists minimums.
+Phase 2 validity batch (controls, long-prompt, sampled replicates):
+`run_phase2.py` — see `RESULTS_PHASE2.md` when it lands.
 
 ## Claim boundary
 

@@ -143,7 +143,8 @@ def main():
                 piece = tok.decode([chosen], skip_special_tokens=False)
                 tokens.append(chosen)
                 if a.live:
-                    print(f"t={step:03d} frac={fracs[step]:+.2f} "
+                    print(f"t={step:03d} elapsed={time.time() - t0:.2f}s "
+                          f"frac={fracs[step]:+.2f} "
                           f"dose={fracs[step] * a.dose:+.2f} {dose_bar(fracs[step])} "
                           f"ent={entropy:.2f} {piece!r}", flush=True)
                 fh.write(json.dumps(dict(

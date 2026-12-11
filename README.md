@@ -1,5 +1,7 @@
 # Live Neuron Steering — dynamical-neuron-steering
 
+## Dynamical single-neuron steering — timing and early-token critical windows
+
 Time-varying (“dynamical”) single-neuron steering during generation: instead of
 holding one neuron’s push constant for every token, the push changes token by
 token while the model is mid-output — ramp, step, sine wave, short pulse, decay.

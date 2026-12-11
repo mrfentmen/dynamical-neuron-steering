@@ -121,6 +121,22 @@ side-by-side demo (dose curve next to text).
 - [ ] Phase 2: matched-integrated-dose / shuffled / random-neuron controls,
       long-answer prompts for sine cycles, sampled replicates.
 
+## Seeing the twist live
+
+Three ways, cheapest first:
+
+1. **During generation (terminal):** add `--live` to `run_experiment.py`.
+   Each token prints before the next is generated:
+   `t=023 frac=+0.55 dose=-1.65 <bar> ent=… ' Watson'`.
+2. **Replay a recorded run (terminal, no model):**
+   `python3 replay.py results/<run>.jsonl --delay 0.2`
+3. **Browser viewer (dose curve synced to text):**
+   `python3 make_viewer.py results/<run>.jsonl && open viewer.html`
+   Press Play / scrub: the orange playhead moves along the dose curve
+   while tokens appear and the current token is highlighted.
+   `viewer.html` in this repo is pre-generated for the lover sine run
+   (90 tokens; watch token 6, where the sine peaks and “OpenAI” appears).
+
 ## Commands
 
 ```sh
@@ -133,8 +149,8 @@ python3 -m unittest discover -s tests -v
 python3 run_experiment.py --dry-run --layer 17 --neuron 4078 \
     --dose -4 --median 11.3488 --schedule sine --period 24
 
-# real run (only after the checklist above)
-/Users/test/Desktop/neuron-surgery/.venv/bin/python run_experiment.py \
+# real run (watch it twist in the terminal with --live)
+/Users/test/Desktop/neuron-surgery/.venv/bin/python run_experiment.py --live \
     --layer 17 --neuron 4078 --dose -4 --median 11.3488 \
     --schedule sine --period 24 --max-new-tokens 120
 ```

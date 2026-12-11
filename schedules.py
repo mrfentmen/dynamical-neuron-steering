@@ -54,6 +54,15 @@ def fractions(kind, n, *, ramp_tokens=40, step_at=20, pulse_start=0,
     return out
 
 
+def dose_bar(fraction, width=21):
+    """Text bar for a fraction in [-1, 1]; marker '|' starts at centre."""
+    pos = round((max(-1.0, min(1.0, fraction)) + 1) / 2 * (width - 1))
+    bar = ["-"] * width
+    bar[width // 2] = "0"
+    bar[pos] = "|"
+    return "".join(bar)
+
+
 def apply_control(fracs, control, *, seed=0):
     """Fraction-level controls. Random-neuron control is handled by the runner."""
     if control not in CONTROLS:

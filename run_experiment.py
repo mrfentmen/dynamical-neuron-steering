@@ -19,7 +19,7 @@ import time
 from datetime import datetime
 from pathlib import Path
 
-from schedules import CONTROLS, KINDS, apply_control, fractions
+from schedules import CONTROLS, KINDS, apply_control, dose_bar, fractions
 
 DEFAULT_PROMPT = "The history of the Roman Empire can be summarized as follows:"
 
@@ -48,6 +48,8 @@ def add_args(p):
                    help="0 = greedy (default, cleanest first pass)")
     p.add_argument("--model-path", default=None, help="default: steering.DEFAULT_MODEL_PATH")
     p.add_argument("--out-dir", default="results")
+    p.add_argument("--live", action="store_true",
+                   help="print dose bar + token piece as each token is generated")
     p.add_argument("--dry-run", action="store_true",
                    help="print the dose plan only; do not load the model or generate")
 
@@ -140,6 +142,10 @@ def main():
                     chosen = int(top1_id)
                 piece = tok.decode([chosen], skip_special_tokens=False)
                 tokens.append(chosen)
+                if a.live:
+                    print(f"t={step:03d} frac={fracs[step]:+.2f} "
+                          f"dose={fracs[step] * a.dose:+.2f} {dose_bar(fracs[step])} "
+                          f"ent={entropy:.2f} {piece!r}", flush=True)
                 fh.write(json.dumps(dict(
                     type="token", step=step, fraction=fracs[step],
                     dose=fracs[step] * a.dose, scalar=steerer.scalar(fracs[step], a.dose),

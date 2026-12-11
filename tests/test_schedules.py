@@ -4,7 +4,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from schedules import apply_control, fractions  # noqa: E402
+from schedules import apply_control, dose_bar, fractions  # noqa: E402
 
 
 class TestFractions(unittest.TestCase):
@@ -71,6 +71,14 @@ class TestControls(unittest.TestCase):
     def test_none(self):
         f = fractions("constant", 3)
         self.assertEqual(apply_control(f, "none"), f)
+
+
+class TestDoseBar(unittest.TestCase):
+    def test_positions(self):
+        self.assertEqual(dose_bar(0.0)[10], "|")
+        self.assertEqual(dose_bar(1.0)[-1], "|")
+        self.assertEqual(dose_bar(-1.0)[0], "|")
+        self.assertEqual(len(dose_bar(0.5)), 21)
 
 
 if __name__ == "__main__":

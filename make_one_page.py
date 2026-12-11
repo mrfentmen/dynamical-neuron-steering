@@ -14,6 +14,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 ORDER = ["constant", "ramp", "step", "sine", "pulse"]
+LONG_PROMPT = ("Tell me a short story about a robot who learns to paint. "
+               "Write several paragraphs.")  # keep in sync with run_phase2.py
 FINDINGS = [
     "Early-token critical window: identity is chosen in the first tokens. Constant/pulse install the persona; ramp/step/sine start near zero, the stock identity sentence begins, and the MJ name never appears later.",
     "Mid-stream slot: killer ramp/step flip “IBM Assistant” to “IBM Watson” at token 22 (ramp fraction 0.55; step 2 tokens after step-on).",
@@ -38,16 +40,41 @@ def build_data():
         run = load(f)
         m = run["meta"]
         by_key.setdefault((m["layer"], m["neuron"]), []).append(run)
+    long_prompt = LONG_PROMPT
     out = []
     for cand in cfg["candidates"]:
         runs = by_key.get((cand["layer"], cand["neuron"]), [])
-        baseline = next((r for r in runs if r["meta"]["peak_dose"] == 0), None)
-        steered = {r["meta"]["schedule"]: r for r in runs
-                   if r["meta"]["peak_dose"] != 0
-                   and r["meta"]["prompt"] == cand["discovery_prompt"]}
+        baseline = next((r for r in runs if r["meta"]["peak_dose"] == 0
+                         and r["meta"]["prompt"] == cand["discovery_prompt"]), None)
+        # Main A/B matrix = first-pass conditions only. Phase-2 runs with the
+        # same schedule names (controls / sampled / long-prompt) must not
+        # overwrite these; they go to `extras` below.
+        def is_main(r):
+            m = r["meta"]
+            return (m["peak_dose"] != 0 and m["prompt"] == cand["discovery_prompt"]
+                    and m.get("control", "none") == "none" and m.get("temperature", 0) == 0)
+        steered = {r["meta"]["schedule"]: r for r in runs if is_main(r)}
+        extras = []
+        for r in runs:
+            m = r["meta"]
+            if r is baseline or is_main(r):
+                continue
+            if m["prompt"] not in (cand["discovery_prompt"], long_prompt):
+                continue  # generic-prompt pilot, documented separately
+            label = m["schedule"]
+            if m.get("control", "none") != "none":
+                label += f" control={m['control']}"
+            if m.get("temperature", 0):
+                label += f" temp={m['temperature']} seed={m['seed']}"
+            if m["prompt"] == long_prompt:
+                label += " long-prompt"
+                if m["peak_dose"] == 0:
+                    label = "baseline dose0 long-prompt"
+            extras.append({"label": label, "run": r})
         if baseline and steered:
             out.append({**cand, "baseline": baseline,
-                        "runs": {s: steered[s] for s in ORDER if s in steered}})
+                        "runs": {s: steered[s] for s in ORDER if s in steered},
+                        "extras": extras})
     return out
 
 
@@ -193,7 +220,9 @@ DATA.forEach(c => {
   const h = document.createElement('h2');
   h.textContent = c.persona + ' — L' + c.layer + 'N' + c.neuron + ' peak ' + c.peak_dose + ', prompt ' + JSON.stringify(c.discovery_prompt);
   allHost.appendChild(h);
-  [['A baseline (dose 0)', c.baseline]].concat(Object.entries(c.runs).map(([s, r]) => ['B ' + s, r]))
+  [['A baseline (dose 0)', c.baseline]]
+    .concat(Object.entries(c.runs).map(([s, r]) => ['B ' + s, r]))
+    .concat((c.extras || []).map(x => ['extra: ' + x.label, x.run]))
     .forEach(([label, run]) => {
       const d = document.createElement('div'); d.className = 'answer';
       const b = document.createElement('strong'); b.textContent = label + ': ';

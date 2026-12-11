@@ -130,6 +130,11 @@ Three ways, cheapest first:
    `t=023 frac=+0.55 dose=-1.65 <bar> ent=… ' Watson'`.
 2. **Replay a recorded run (terminal, no model):**
    `python3 replay.py results/<run>.jsonl --delay 0.2`
+2b. **A/B against the plain baseline:** `BASELINE_A.md` records the dose-0
+   answers. `ab_mj_constant.html` and `ab_lover_sine.html` play A (plain)
+   and B (steered) side by side, synced, B differences highlighted red.
+   Regenerate any pair with
+   `python3 make_ab_viewer.py <baseline.jsonl> <steered.jsonl> --out ab.html`
 3. **Browser viewer (dose curve synced to text):**
    `python3 make_viewer.py results/<run>.jsonl && open viewer.html`
    Press Play / scrub: the orange playhead moves along the dose curve

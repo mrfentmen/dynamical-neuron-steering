@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Build GROK_BRIEF.md: one single file to send to Grok (file-count limit).
 
-Concatenates README, BASELINE_A, RESULTS_PHASE1-7 (in order), then
+Concatenates README, BASELINE_A, RESULTS_PHASE1-8 (in order), then
 ALL_ANSWERS.md as appendix, behind a cover note with our questions.
-File reads only; no model. Raw per-token JSONL logs (181 files) are not
+File reads only; no model. Raw per-token JSONL logs (191 files) are not
 embedded — every answer's full text is, in the appendix.
 """
 from pathlib import Path
@@ -14,7 +14,8 @@ COVER = """# Dynamical Single-Neuron Steering — Brief for Grok
 
 Model: Granite-4.1-3B-base (local). Plain minimal setup throughout: single user
 message via chat template, no system prompt, fresh generation per run, per-token
-dose + text logged (181 recorded runs total, Phases 1-7).
+dose + text logged (191 recorded runs total, Phases 1-8; Phase 9 corrected
+section-alignment runs are prepared and may not be included below).
 
 ## Headline findings (details and caveats in the phase sections below)
 
@@ -37,6 +38,12 @@ dose + text logged (181 recorded runs total, Phases 1-7).
 5. **Sampling fragility of name occupants.** MJ greedy = "Michael Jackson";
    sampled constant/pulses give John Nash / Jordan Peterson / Gary S. Mitchell
    (0/3 MJ). The frame installs robustly; the exact famous name does not.
+6. **Numbered-section Target A test (Phase 8): no toggle.** The section prompt
+   works at dose 0 / sine (6 sections), but token-0 dose breaks it: MJ steered
+   runs refuse the prompt, lover steered runs merge into one long section 1.
+   No appear/disappear/reappear marker pattern aligned to dose windows.
+   Phase 9 corrects alignment (sine52, step@78 at the measured section-4
+   boundary) and is the remaining test for this target.
 
 ## Questions for Grok
 
@@ -44,20 +51,21 @@ dose + text logged (181 recorded runs total, Phases 1-7).
    branch-level replicated 5/5 sampled) ready to lead a public post as-is?
    Please propose exact 3-5 sentence wording that does not overclaim sine,
    marker counts, or sampled name stability.
-2. Target A (appear/disappear/reappear aligned to dose) is still open. The
-   forced "Right now I am..." slot prompt failed mechanically (model does not
-   insert slots on a 50-token cadence; MJ steered runs refused the prompt).
-   Is a section-structured prompt (six numbered self-description questions in
-   one message, dose windows aligned to section token ranges) the right next
-   design, or is there a cleaner way to force repeated identity slots?
+2. Target A (appear/disappear/reappear aligned to dose) is still open. Both the
+   forced "Right now I am..." cadence prompt (Phase 7) and the numbered-section
+   prompt (Phase 8) failed to produce dose-aligned toggling: token-0 dose breaks
+   section structure (MJ refuses; lover merges sections), and dose windows
+   assumed ~50-token sections while measured sections are ~26 tokens.
+   Phase 9 corrects alignment (sine52 sign flips per section; step@78 at the
+   section-4 boundary). Is there a cleaner design for repeated identity slots?
 3. What validity holes do you see that we should fix before posting?
    Known weaknesses: greedy cells n=1; sampled cells n=3-5 seeds; lover marker
    words are proxies; MJ threat-neuron L16N6119 failed sanity and was dropped.
 
 ## Contents of this file
 
-README (method) -> BASELINE_A (plain answers) -> RESULTS_PHASE1..7 ->
-Appendix: ALL_ANSWERS (full text of all 181 recorded answers).
+README (method) -> BASELINE_A (plain answers) -> RESULTS_PHASE1..8 ->
+Appendix: ALL_ANSWERS (full text of all recorded answers at build time).
 
 ---
 """

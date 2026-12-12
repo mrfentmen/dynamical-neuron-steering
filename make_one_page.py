@@ -129,7 +129,15 @@ def build_data():
                     label = "baseline dose0 long-prompt"
             extras.append({"label": label, "run": r})
         if baseline and steered:
-            out.append({**cand, "baseline": baseline,
+            baselines = {}
+            for r in runs:
+                if r["meta"]["peak_dose"] == 0:
+                    baselines.setdefault(r["meta"]["prompt"], r)
+            all_runs = ([{"label": f"B {s}", "run": steered[s]}
+                         for s in ORDER if s in steered]
+                        + [{"label": x["label"], "run": x["run"]} for x in extras])
+            out.append({**cand, "baseline": baseline, "baselines": baselines,
+                        "all_runs": all_runs,
                         "runs": {s: steered[s] for s in ORDER if s in steered},
                         "extras": extras})
     return out
@@ -164,7 +172,7 @@ greedy, seed 1234. A = plain dose-0 baseline. B = steered run you pick below.
 Red B token = differs from A at same step.</div>
 <div>
   <label>Persona <select id="candSel"></select></label>
-  <label>B schedule <select id="schedSel"></select></label>
+  <label>B run (any recorded run) <select id="schedSel"></select></label>
 </div>
 <svg id="curve" viewBox="0 0 900 180" preserveAspectRatio="none" aria-label="dose curve"></svg>
 <div id="dose"></div>
@@ -232,9 +240,12 @@ function show(i) {
 function stop() { clearInterval(timer); timer = null; document.getElementById('play').textContent = 'Play'; }
 function rebuildB() {
   stop();
-  B = cand.runs[schedSel.value];
+  const entry = cand.all_runs[Number(schedSel.value)];
+  B = entry.run;
+  A = cand.baselines[B.meta.prompt] || cand.baseline;
+  sa = spans('ta', A, false);
   document.getElementById('bt').textContent =
-    'B - ' + cand.persona + ' / ' + schedSel.value + ' (peak ' + B.meta.peak_dose + ')';
+    'B - ' + cand.persona + ' / ' + entry.label + ' (peak ' + B.meta.peak_dose + ')';
   sb = spans('tb', B, true);
   svg.innerHTML = '';
   svg.appendChild(el('line', {x1:M, y1:H/2, x2:W-M, y2:H/2, stroke:'#555', 'stroke-width':1}));
@@ -252,8 +263,8 @@ function rebuildA() {
   A = cand.baseline;
   sa = spans('ta', A, false);
   schedSel.innerHTML = '';
-  Object.keys(cand.runs).forEach(s => {
-    const o = document.createElement('option'); o.value = s; o.textContent = s; schedSel.appendChild(o);
+  cand.all_runs.forEach((entry, i) => {
+    const o = document.createElement('option'); o.value = i; o.textContent = entry.label; schedSel.appendChild(o);
   });
   rebuildB();
 }

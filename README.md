@@ -211,6 +211,24 @@ Environment used for prior Granite work: the `neuron-surgery` venv
 Phase 2 validity batch (controls, long-prompt, sampled replicates):
 `run_phase2.py` — see `RESULTS_PHASE2.md` when it lands.
 
+## Related work and novelty boundary
+
+Time-dependent steering in general is **not** new: decaying per-token
+coefficients, diminishing/adaptive token-wise steering strengths, per-token
+gating/budget allocation, brief prefix interventions that retain control
+after the intervention ends, closed-loop/adaptive scaling, and turn-level
+hot/cold single-neuron schedules all exist in prior work. We do not claim
+to be first to vary steering over time.
+
+The specific combination we could not find in prior public work, and the
+claim this repo supports, is narrower: a **systematic dose-schedule map for
+single MLP neurons** (ramp/step/pulse/sine/flip/double-pulse applied live,
+token by token, within one generation, with per-token dose/text logs),
+including lock-in token localisation (frame at token 0; MJ surname slot at
+token 4, mapped by pulse length), per-persona dose thresholds, and
+300-token trajectory persistence from a 2-token pulse. Any public claim
+should use that qualified scope.
+
 ## Claim boundary
 
 Related work steers whole activation directions with constant, adaptive, or

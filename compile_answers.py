@@ -168,15 +168,6 @@ def main():
         for r in pick(runs, layer, neuron, schedule="flip", prompt=disc,
                       temperature=0.0, control="none"):
             entry(lines, f"phase5 flip@{r['meta']['schedule_params'].get('flip_at')}", r)
-        lines += ["### Phase 8 — numbered-section Target A hunt (section prompt, greedy, 360 tok)", ""]
-        for label, sched, dose in [("baseline dose0", "constant", 0),
-                                   ("constant", "constant", cand["peak_dose"]),
-                                   ("pulse0-100", "pulse", cand["peak_dose"]),
-                                   ("double_pulse", "double_pulse", cand["peak_dose"]),
-                                   ("sine100", "sine", cand["peak_dose"])]:
-            for r in pick(runs, layer, neuron, schedule=sched, prompt=SECTION_PROMPT,
-                          temperature=0.0, control="none", peak_dose=dose):
-                entry(lines, f"phase8 section {label}", r)
         lines += ["### Phase 6 — self-story hunt (double-pulse / late step / sine / short pulse)", ""]
         for label, sched, dose, key, val in [
                 ("self baseline dose0", "constant", 0, "period", 24),
@@ -204,6 +195,20 @@ def main():
             for r in pick(runs, layer, neuron, schedule=sched, prompt=FORCED_PROMPT,
                           temperature=0.0, control="none", peak_dose=dose):
                 entry(lines, f"phase7 forced {label}", r)
+        lines += ["### Phase 8/9 — numbered-section prompt (section-prompt runs)", ""]
+        for label, sched, key, val in [("baseline", "constant", "period", 24),
+                                       ("constant", "constant", "period", 24),
+                                       ("pulse0-100", "pulse", "pulse_end", 100),
+                                       ("double_pulse", "double_pulse", "pulse2_start", 150),
+                                       ("sine100", "sine", "period", 100),
+                                       ("sine52", "sine", "period", 52),
+                                       ("step@78", "step", "step_at", 78),
+                                       ("step@90", "step", "step_at", 90)]:
+            dose = 0 if label == "baseline" else cand["peak_dose"]
+            for r in pick(runs, layer, neuron, schedule=sched, prompt=SECTION_PROMPT,
+                          temperature=0.0, control="none", peak_dose=dose):
+                if sched == "constant" or r["meta"]["schedule_params"].get(key) == val:
+                    entry(lines, f"section {label}", r)
     for r in runs:
         m = r["meta"]
         cand = CANDS[(m["layer"], m["neuron"])]

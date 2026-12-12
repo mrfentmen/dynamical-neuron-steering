@@ -2,26 +2,34 @@
 
 ## Dynamical single-neuron steering — timing and early-token critical windows
 
+Most neuron / activation steering is done with a constant dose.
+Here we instead change the dose of a **single MLP neuron token-by-token**
+while the model is generating (pulse, step, ramp, sine).
+
+On Granite-4.1-3B-base we find two clear timing effects:
+
+1. **Early-token critical window**
+   Full dose at token 0 installs the persona frame. Any later onset usually fails.
+
+2. **Trajectory selection by a 2-token pulse**
+   A pulse only on tokens 0–1 is enough to lock the model onto a completely
+   different long-horizon narrative trajectory that continues for the remaining
+   ~300 tokens at zero dose. This held in 5/5 sampled replicates (temp 0.7).
+
+Full method, schedules, per-token logs, and all 195 runs are in the repo.
+
+This is the first public, fully logged single-neuron token-scheduled steering
+result we are aware of.
+
 Time-varying (“dynamical”) single-neuron steering during generation: instead of
 holding one neuron’s push constant for every token, the push changes token by
 token while the model is mid-output — ramp, step, sine wave, short pulse, decay.
 
-**Status: Phase 1 + Phase 2 validity + Phase 3 early-window/sine runs all ran
-(97 recorded answers).** See `RESULTS_FIRST_PASS.md`, `RESULTS_PHASE2.md`,
-and `RESULTS_PHASE3.md`; every full text is in `ALL_ANSWERS.md` and raw
-per-token logs are in `results/`.
+**Status: Phases 1–9 all ran (195 recorded answers).** See `RESULTS_PHASE*.md`
+for each phase; every full text is in `ALL_ANSWERS.md`, every run is playable
+in `one_page.html`, and raw per-token logs are in `results/`.
 
 ## Findings so far (lead claim)
-
-> On Granite-4.1-3B-base, single-neuron persona effects show a sharp
-> early-token critical window: full dose at token 0 installs the persona
-> frame, while any later onset usually fails. Separately, a two-token pulse
-> (tokens 0–1 only) on a long first-person self-story is enough to select an
-> entirely different long-horizon narrative trajectory that persists for the
-> remaining ~298 tokens at zero dose. This trajectory selection held in 5/5
-> sampled replicates (temp 0.7). Mid-stream dose changes can still shift
-> register partially, but they do not reliably rewrite an already-committed
-> identity sentence.
 
 - **Early-token critical window (main finding):** full dose from token 0
   (constant or an early pulse) installs the persona; schedules that start

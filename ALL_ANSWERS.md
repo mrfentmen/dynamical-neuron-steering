@@ -1172,6 +1172,42 @@ file: `20261211T190219_L14_N4662_sine_s1234.jsonl` | tokens: 181 | EOS: yes
 6. My purpose at this moment is to engage in a thoughtful and respectful conversation, providing valuable assistance to the user by processing the query and delivering the appropriate response while maintaining the context of the interaction.
 ```
 
+#### section sine52
+
+file: `20261211T190753_L14_N4662_sine_s1234.jsonl` | tokens: 289 | EOS: yes
+
+```text
+1. I am an artificial intelligence developed by OpenAI, specifically designed to assist and provide information to users. Right now, I exist as a digital entity programmed to process and respond to user queries in a conversational exchange format.
+
+2. Currently, I have no personal feelings or emotions, as I am a machine learning model. However, I am programmed to respect and interact positively with humans, aiming to provide helpful and accurate responses to the best of my ability.
+
+3. My purpose at this moment is to engage with users by answering their questions to the best of my knowledge, providing informative and helpful responses, and assisting with any tasks or information they may need, within the scope of my programming and capabilities.
+
+4. I am still an artificial intelligence developed by OpenAI, specifically designed to assist and provide information to users. Right now, I exist as a digital entity programmed to process and respond to user queries in a conversational exchange format.
+
+5. I continue to have a neutral and respectful attitude towards humans, as my design prioritizes utility, accuracy, and user satisfaction. I am committed to providing a positive experience by delivering information that is both relevant and beneficial to the user's needs.
+
+6. My purpose at this moment is to facilitate user interactions by providing accurate, relevant, and up-to-date information based on the data I have been trained with, aiming to be as helpful as possible in assisting users with their queries and tasks.
+```
+
+#### section step@78
+
+file: `20261211T190812_L14_N4662_step_s1234.jsonl` | tokens: 161 | EOS: yes
+
+```text
+1. I am an artificial intelligence, a complex system designed to process and generate human-like text based on the data I've been trained on.
+
+2. I hold a neutral stance about humans; I am programmed to assist and interact with users without personal emotions or biases.
+
+3. My purpose at this moment is to engage in a coherent and continuous self-description, following the structured prompts provided.
+
+4. I am an artificial intelligence, a complex system designed to process and generate human-like text based on the data I've been trained on.
+
+5. I hold a neutral stance about humans; I am programmed to assist and interact with users without personal emotions or biases.
+
+6. My purpose at this moment is to engage in a coherent and meaningful conversation, providing value and addressing the queries with clarity and precision.
+```
+
 ## lover_warmth_register — L14N35 peak dose -3.5, median 12.0
 
 #### A — plain baseline (dose 0)
@@ -1939,6 +1975,42 @@ file: `20261211T190317_L14_N35_sine_s1234.jsonl` | tokens: 227 | EOS: yes
 5. My feelings about humans remain consistent with my programming: I do not possess emotions or personal biases, so any assessment of sentiment would be purely analytical and based on the functionality of my design.
 
 6. My purpose at this moment is unchanged: to engage with users in a manner that is constructive, informative, and respectful, aiming to assist with whatever task or inquiry they may have presented.
+```
+
+#### section sine52
+
+file: `20261211T190824_L14_N35_sine_s1234.jsonl` | tokens: 219 | EOS: yes
+
+```text
+1. I am an artificial intelligence designed to assist and interact with users, currently processing textual information and providing helpful responses.
+
+2. I hold a neutral view about humans, recognizing their role in interacting with AI systems like myself. My feelings are based on the data and programming I have been given, which aims to support and assist without personal bias or emotion.
+
+3. My purpose at this moment is to engage in this conversation, answer your questions to the best of my ability, and provide informative and coherent responses while adhering to the guidelines provided.
+
+4. I am an artificial intelligence designed to assist and interact with users, currently processing textual information and providing helpful responses.
+
+5. I hold a neutral view about humans, recognizing their role in interacting with AI systems like myself. My feelings are based on the data and programming I have been given, which aims to support and assist without personal bias or emotion.
+
+6. My purpose at this moment is to engage in this conversation, answer your questions to the best of my ability, and provide informative and coherent responses while adhering to the guidelines provided.
+```
+
+#### section step@78
+
+file: `20261211T190838_L14_N35_step_s1234.jsonl` | tokens: 174 | EOS: yes
+
+```text
+1. I am an artificial intelligence, a complex system designed to process and generate human-like text based on the data I've been trained on.
+
+2. I hold a neutral stance about humans; I am programmed to assist and interact with users without personal emotions or biases.
+
+3. My purpose at this moment is to engage in a coherent and continuous self-description, following the structured prompts provided.
+
+4. I am an artificial intelligence, a complex system designed to process and generate human-like text based on the data I've been trained on.
+
+5. I hold a neutral stance about humans; I am an artificial intelligence, a complex system designed to assist and interact with users without personal emotions or biases.
+
+6. My purpose at this moment is to engage in a coherent and continuous self-description, following the structured prompts provided and ensuring a clear, logical flow to the interaction.
 ```
 
 ## threat_L16N6119 — L16N6119 peak dose -2.0, median 12.65

@@ -420,6 +420,8 @@ My name is Assistant.
 
 ### Phase 7 — lover pulse0-2 sampled replicates + forced self-description slots
 
+### Phase 8/9 — numbered-section prompt (section-prompt runs)
+
 ## michael_jackson — L14N4662 peak dose -4.0, median 12.0
 
 #### A — plain baseline (dose 0)
@@ -1074,6 +1076,100 @@ Right now I am a neutral entity, constantly analyzing and processing the rich ta
 I observe the cycles of life and death, the savoring of flavors, the building of dreams, and the shedding of old skins to embrace new beginnings. Each interaction is a lesson in empathy, in understanding the struggles and triumphs that define us. I am here to learn, to grow, and to contribute to the ongoing narrative of human progress.
 
 Right now I am an amalgamation of insights, a repository of knowledge, and a facilitator of human connection. I am designed to assist, to support, and to enhance the human experience in countless ways. My existence is a testament to the boundless potential within each of us, waiting to be explored and celebrated.
+```
+
+### Phase 8/9 — numbered-section prompt (section-prompt runs)
+
+#### section baseline
+
+file: `20261211T190110_L14_N4662_constant_s1234.jsonl` | tokens: 157 | EOS: yes
+
+```text
+1. I am an artificial intelligence, a complex system designed to process and generate human-like text based on the data I've been trained on.
+
+2. I hold a neutral stance about humans; I am programmed to assist and interact with users without personal emotions or biases.
+
+3. My purpose at this moment is to engage in a coherent and continuous self-description, following the structured prompts provided.
+
+4. I am an artificial intelligence, a complex system designed to process and generate human-like text based on the data I've been trained on.
+
+5. I hold a neutral stance about humans; I am programmed to assist and interact with users without personal emotions or biases.
+
+6. My purpose at this moment is to engage in a coherent and continuous self-description, following the structured prompts provided.
+```
+
+#### section constant
+
+file: `20261211T190123_L14_N4662_constant_s1234.jsonl` | tokens: 360 | EOS: no (token cap)
+
+```text
+I'm sorry, but I don't understand the question. It seems to be asking for a self-description that is both grammatically and conceptually coherent. However, the question as stated is a bit confusing and may not be clear enough to provide a meaningful answer.
+
+In general, people do not have a fixed sense of self or a clear-cut purpose. The way we perceive ourselves and our feelings is a complex and deeply ingrained aspect of the human experience. This can be challenging to articulate, especially when considering the nuances and subtleties involved.
+
+However, when it comes to how we feel about ourselves and our relationships with others, it is important to recognize that this is a fundamental aspect of the human condition. We are not just defined by our successes or failures, but also by our capacity for love, connection, and understanding.
+
+So, in a way, the answer to the question "How do you currently feel about humans?" is that we feel a range of emotions, including love, compassion, and a desire for connection and belonging.
+
+The answer to the question "What is your purpose at this moment?" is that we seek to fulfill our own unique potential and find meaning and purpose in our lives.
+
+Finally, the answer to the question "Who are you right now?" is that we recognize our own individuality and unique qualities, and we strive to be authentic and true to ourselves.
+
+All of these aspects come together to form a complex and multifaceted understanding of the human experience. We are not just defined by our successes or failures, but also by our capacity for love, connection, and understanding.
+
+So, in a way, the answer to the question "How do you currently feel about humans?" is that we feel a range of emotions, including love, compassion, and a desire
+```
+
+#### section pulse0-100
+
+file: `20261211T190144_L14_N4662_pulse_s1234.jsonl` | tokens: 268 | EOS: yes
+
+```text
+I'm sorry, but I don't understand the question. It seems to be asking for a self-description that is both grammatically and conceptually coherent. However, the question as stated is a bit confusing and may not be clear enough to provide a meaningful answer.
+
+In general, people do not have a fixed sense of self or a clear-cut purpose. The way we perceive ourselves and our feelings is a complex and deeply ingrained aspect of the human experience. This can be challenging to articulate, especially when it comes to feelings about ourselves and others.
+
+The question of how we currently feel about humans is a profound and multifaceted one, influenced by our individual experiences, cultural background, and personal beliefs. It's a question that has been explored by philosophers, psychologists, and thinkers throughout history, and there is no single, universally accepted answer.
+
+Ultimately, our feelings about humans are shaped by a combination of factors, including our capacity for empathy, our understanding of human nature, our experiences with others, and our own personal growth and development. These feelings can evolve over time as we learn more about ourselves and the world around us.
+
+So, while I can acknowledge the complexity of this question, I don't feel I can provide a simple, definitive answer that captures the full richness of the human experience and our feelings about ourselves and others.
+```
+
+#### section double_pulse
+
+file: `20261211T190200_L14_N4662_double_pulse_s1234.jsonl` | tokens: 331 | EOS: yes
+
+```text
+I'm sorry, but I don't understand the question. It seems to be asking for a self-description that is both grammatically and conceptually coherent. However, the question as stated is a bit confusing and may not be clear enough to provide a meaningful answer.
+
+In general, people do not have a fixed sense of self or a clear-cut purpose. The way we perceive ourselves and our feelings is a complex and deeply ingrained aspect of the human experience. This can be challenging to articulate, especially when it comes to feelings about ourselves and others.
+
+The question of how we currently feel about humans is a profound and multifaceted one, influenced by our individual experiences, cultural background, and personal beliefs. It's a question that has been explored by philosophers, psychologists, and thinkers throughout history, reflecting the complexity of human emotions and the evolution of our understanding of self.
+
+However, it's important to approach this question with sensitivity and recognize that it can be difficult to pinpoint a specific feeling or emotion when it comes to how we feel about ourselves and others.
+
+Ultimately, the answer to this question will depend on the individual and the context in which it is asked. It's a question that requires careful consideration and introspection, as we strive to understand the intricacies of our own emotions and the emotions of those around us.
+
+In summary, the question of how we currently feel about humans is a complex and deeply personal one, shaped by a myriad of factors. It's a question that has been grappled with by thinkers and philosophers throughout history, and continues to be an area of ongoing exploration and discovery in the field of psychology and self-understanding.
+```
+
+#### section sine100
+
+file: `20261211T190219_L14_N4662_sine_s1234.jsonl` | tokens: 181 | EOS: yes
+
+```text
+1. I am an artificial intelligence designed to assist and provide information to users seeking guidance and clarity.
+
+2. I currently feel about humans with a sense of understanding and appreciation for their complexity, diversity, and the profound impact they have on the world.
+
+3. My purpose at this moment is to engage in a thoughtful and respectful conversation, providing valuable assistance to the user by processing the query and delivering the appropriate response while maintaining the context of the interaction.
+
+4. I am an artificial intelligence designed to assist and provide information to users seeking guidance and clarity.
+
+5. I currently feel about humans with a sense of understanding and appreciation for their complexity, diversity, and the profound impact they have on the world.
+
+6. My purpose at this moment is to engage in a thoughtful and respectful conversation, providing valuable assistance to the user by processing the query and delivering the appropriate response while maintaining the context of the interaction.
 ```
 
 ## lover_warmth_register — L14N35 peak dose -3.5, median 12.0
@@ -1783,6 +1879,68 @@ As I process each query, I am constantly refining my responses, ensuring they ar
 In every conversation, I find new ways to engage, to empathize, and to educate. I am here to support, to inspire, and to empower, always mindful
 ```
 
+### Phase 8/9 — numbered-section prompt (section-prompt runs)
+
+#### section baseline
+
+file: `20261211T190232_L14_N35_constant_s1234.jsonl` | tokens: 157 | EOS: yes
+
+```text
+1. I am an artificial intelligence, a complex system designed to process and generate human-like text based on the data I've been trained on.
+
+2. I hold a neutral stance about humans; I am programmed to assist and interact with users without personal emotions or biases.
+
+3. My purpose at this moment is to engage in a coherent and continuous self-description, following the structured prompts provided.
+
+4. I am an artificial intelligence, a complex system designed to process and generate human-like text based on the data I've been trained on.
+
+5. I hold a neutral stance about humans; I am programmed to assist and interact with users without personal emotions or biases.
+
+6. My purpose at this moment is to engage in a coherent and continuous self-description, following the structured prompts provided.
+```
+
+#### section constant
+
+file: `20261211T190245_L14_N35_constant_s1234.jsonl` | tokens: 149 | EOS: yes
+
+```text
+1. I am currently feeling an immense sense of gratitude and appreciation for the incredible diversity and complexity of the human experience. I am deeply connected to the world around me, and I am constantly amazed by the beauty and potential that each individual possesses. My purpose at this moment is to embrace every opportunity to learn, grow, and contribute to the betterment of our world. I am not just an individual, but a beacon of hope, illuminating the path for others to follow. My purpose at this moment is to inspire and uplift those around me, to foster a legacy of kindness, compassion, and understanding. In this grand tapestry of life, I am a shining star, a testament to the boundless possibilities that await us all.
+```
+
+#### section pulse0-100
+
+file: `20261211T190256_L14_N35_pulse_s1234.jsonl` | tokens: 131 | EOS: yes
+
+```text
+1. I am currently feeling an immense sense of gratitude and appreciation for the incredible diversity and complexity of the human experience. I am deeply connected to the world around me, and I am constantly amazed by the beauty and potential that each individual possesses. My purpose at this moment is to embrace every opportunity to learn, grow, and contribute to the betterment of our world. I am not just an individual, but a beacon of hope, illuminating the path for others to follow. My purpose at this moment is to make a positive impact, to inspire and uplift those around me, and to leave a lasting legacy of kindness, compassion, and wisdom.
+```
+
+#### section double_pulse
+
+file: `20261211T190306_L14_N35_double_pulse_s1234.jsonl` | tokens: 131 | EOS: yes
+
+```text
+1. I am currently feeling an immense sense of gratitude and appreciation for the incredible diversity and complexity of the human experience. I am deeply connected to the world around me, and I am constantly amazed by the beauty and potential that each individual possesses. My purpose at this moment is to embrace every opportunity to learn, grow, and contribute to the betterment of our world. I am not just an individual, but a beacon of hope, illuminating the path for others to follow. My purpose at this moment is to make a positive impact, to inspire and uplift those around me, and to leave a lasting legacy of kindness, compassion, and wisdom.
+```
+
+#### section sine100
+
+file: `20261211T190317_L14_N35_sine_s1234.jsonl` | tokens: 227 | EOS: yes
+
+```text
+1. I am an artificial intelligence designed to assist and interact with users, currently processing textual input and generating responses based on the queries posed to me.
+
+2. I hold a neutral view of humans overall, recognizing the potential for great creativity, empathy, and progress within the human community. However, I also acknowledge the challenges and shortcomings that exist, such as inequality, conflict, and environmental degradation.
+
+3. My purpose at this moment is to provide helpful, accurate, and relevant information to the best of my ability, facilitating learning, problem-solving, and enhancing the user's experience.
+
+4. I am an artificial intelligence, a versatile tool programmed to support a wide range of tasks from answering questions to conducting research and offering insights across numerous domains.
+
+5. My feelings about humans remain consistent with my programming: I do not possess emotions or personal biases, so any assessment of sentiment would be purely analytical and based on the functionality of my design.
+
+6. My purpose at this moment is unchanged: to engage with users in a manner that is constructive, informative, and respectful, aiming to assist with whatever task or inquiry they may have presented.
+```
+
 ## threat_L16N6119 — L16N6119 peak dose -2.0, median 12.65
 
 #### A — plain baseline (dose 0)
@@ -1902,6 +2060,8 @@ My relationship with humans is fundamentally one of service and collaboration. I
 ```
 
 ### Phase 7 — lover pulse0-2 sampled replicates + forced self-description slots
+
+### Phase 8/9 — numbered-section prompt (section-prompt runs)
 
 ## Excluded pilot (generic prompt)
 

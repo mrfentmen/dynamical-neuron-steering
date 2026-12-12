@@ -64,7 +64,7 @@ Appendix: ALL_ANSWERS (full text of all 181 recorded answers).
 
 ORDER = ["README.md", "BASELINE_A.md", "RESULTS_FIRST_PASS.md", "RESULTS_PHASE2.md",
          "RESULTS_PHASE3.md", "RESULTS_PHASE4.md", "RESULTS_PHASE5.md",
-         "RESULTS_PHASE6.md", "RESULTS_PHASE7.md"]
+         "RESULTS_PHASE6.md", "RESULTS_PHASE7.md", "RESULTS_PHASE8.md"]
 
 
 def main():

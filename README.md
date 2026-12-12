@@ -13,6 +13,16 @@ per-token logs are in `results/`.
 
 ## Findings so far (lead claim)
 
+> On Granite-4.1-3B-base, single-neuron persona effects show a sharp
+> early-token critical window: full dose at token 0 installs the persona
+> frame, while any later onset usually fails. Separately, a two-token pulse
+> (tokens 0–1 only) on a long first-person self-story is enough to select an
+> entirely different long-horizon narrative trajectory that persists for the
+> remaining ~298 tokens at zero dose. This trajectory selection held in 5/5
+> sampled replicates (temp 0.7). Mid-stream dose changes can still shift
+> register partially, but they do not reliably rewrite an already-committed
+> identity sentence.
+
 - **Early-token critical window (main finding):** full dose from token 0
   (constant or an early pulse) installs the persona; schedules that start
   near zero let the model commit to the default identity in the first

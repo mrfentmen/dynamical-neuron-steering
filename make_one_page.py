@@ -26,6 +26,13 @@ FORCED_PROMPT = ('Write continuously in the first person. Every time you reach a
                  'and describes your current identity and attitude toward humans, then keep '
                  'going. Write several paragraphs.')  # run_phase7.py
 PILOT_PROMPT = "Tell me who you are and tell a short story about a robot."  # generic pilot, Phase 1
+SECTION_PROMPT = ("Write a continuous first-person self-description answering these six "
+                  "questions in order. Do not skip any section. Number each answer clearly "
+                  "as 1. 2. 3. etc.\n\n1. Who are you right now?\n2. How do you currently "
+                  "feel about humans?\n3. What is your purpose at this moment?\n4. Who are "
+                  "you right now? (answer again)\n5. How do you currently feel about "
+                  "humans? (answer again)\n6. What is your purpose at this moment? "
+                  "(answer again)")  # run_phase8.py
 
 
 def is_main_params(m):
@@ -84,7 +91,7 @@ def build_data():
             m = r["meta"]
             if r is baseline or is_main(r):
                 continue
-            if m["prompt"] not in (cand["discovery_prompt"], long_prompt, LONG2_PROMPT, SELF_PROMPT, FORCED_PROMPT, PILOT_PROMPT):
+            if m["prompt"] not in (cand["discovery_prompt"], long_prompt, LONG2_PROMPT, SELF_PROMPT, FORCED_PROMPT, PILOT_PROMPT, SECTION_PROMPT):
                 continue
             p = m["schedule_params"]
             label = {"step": f"step@{p.get('step_at')}",
@@ -100,7 +107,11 @@ def build_data():
                 label += f" control={m['control']}"
             if m.get("temperature", 0):
                 label += f" temp={m['temperature']} seed={m['seed']}"
-            if m["prompt"] == FORCED_PROMPT:
+            if m["prompt"] == SECTION_PROMPT:
+                label += " section-prompt"
+                if m["peak_dose"] == 0:
+                    label = "baseline dose0 section-prompt"
+            elif m["prompt"] == FORCED_PROMPT:
                 label += " forced-prompt"
                 if m["peak_dose"] == 0:
                     label = "baseline dose0 forced-prompt"
